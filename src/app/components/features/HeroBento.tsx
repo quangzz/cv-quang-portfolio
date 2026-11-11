@@ -23,6 +23,9 @@ import { RoleMode } from '../../types/portfolio';
 const featuredBrands: { key: BrandLogoKey; targetId: string }[] = [
   { key: 'ge-vernova', targetId: '#project-ge-vernova-multiscreen' },
   { key: 'ensure-gold', targetId: '#project-ensure-gold-zalo-miniapp' },
+  { key: 'msb', targetId: '#project-msb-heritage-music' },
+  { key: 'nestle-milo', targetId: '#project-nestle-milo-2026' },
+  { key: 'techcomlife', targetId: '#project-techcomlife-ai-campaign' },
   { key: 'ai-for-good', targetId: '#project-ai-for-good-2026' },
   { key: 'nutifood', targetId: '#project-nutifood-faceswap-video' },
   { key: 'vietnam-80-years', targetId: '#project-historical-ai-ambassador' },
