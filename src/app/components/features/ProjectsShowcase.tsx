@@ -25,7 +25,11 @@ function resolveServiceForProject(project: ProjectItem) {
   if (project.id === 'cung-ai-sme-ecosystem') {
     return SERVICE_PACKAGES[0];
   }
-  if (project.id === 'docnhanh-ai-cms' || project.id === 'historical-ai-ambassador') {
+  if (
+    project.id === 'omniops-ai-studio' ||
+    project.id === 'docnhanh-ai-cms' ||
+    project.id === 'historical-ai-ambassador'
+  ) {
     return SERVICE_PACKAGES[2];
   }
   return SERVICE_PACKAGES[1];

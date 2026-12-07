@@ -9,6 +9,8 @@ import {
   ArrowRight,
   ChevronDown,
   MessageSquarePlus,
+  ExternalLink,
+  Play,
 } from 'lucide-react';
 import { BentoCard } from '../ui/BentoCard';
 import { BrandLogoBadge } from '../ui/ProjectBrandLogo';
@@ -130,16 +132,31 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
               />
             </button>
 
-            {viewMode === 'freelance' && (
-              <button
-                type="button"
-                onClick={() => onRequestSimilar(project)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-50 hover:bg-indigo-600 text-indigo-700 hover:text-white dark:bg-indigo-950/70 dark:hover:bg-indigo-600 dark:text-indigo-300 dark:hover:text-white border border-indigo-200/80 dark:border-indigo-800/80 transition-colors cursor-pointer"
-              >
-                <MessageSquarePlus className="w-3.5 h-3.5" />
-                <span>Đặt dự án tương tự</span>
-              </button>
-            )}
+            <div className="flex flex-wrap items-center gap-2">
+              {project.demoUrl && (
+                <a
+                  href={project.demoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white shadow-xs transition-all"
+                >
+                  <Play className="w-3.5 h-3.5 fill-current" />
+                  <span>Dùng thử trực tiếp</span>
+                  <ExternalLink className="w-3 h-3" />
+                </a>
+              )}
+
+              {viewMode === 'freelance' && (
+                <button
+                  type="button"
+                  onClick={() => onRequestSimilar(project)}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-50 hover:bg-indigo-600 text-indigo-700 hover:text-white dark:bg-indigo-950/70 dark:hover:bg-indigo-600 dark:text-indigo-300 dark:hover:text-white border border-indigo-200/80 dark:border-indigo-800/80 transition-colors cursor-pointer"
+                >
+                  <MessageSquarePlus className="w-3.5 h-3.5" />
+                  <span>Đặt dự án tương tự</span>
+                </button>
+              )}
+            </div>
           </div>
 
           {/* Khối Giải pháp kỹ thuật & Thành tựu (luôn hiện khi in PDF) */}

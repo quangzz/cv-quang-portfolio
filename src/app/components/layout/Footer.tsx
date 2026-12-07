@@ -21,10 +21,13 @@ export const Footer: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div>
-            <div className="flex items-center gap-2 font-extrabold text-lg text-slate-900 dark:text-white">
-              <span className="w-7 h-7 rounded-xl bg-gradient-to-tr from-indigo-600 to-cyan-500 text-white flex items-center justify-center text-xs">
-                Q
-              </span>
+            <div className="flex items-center gap-2.5 font-extrabold text-lg text-slate-900 dark:text-white">
+              <img
+                src={PERSONAL_INFO.avatarUrl}
+                alt=""
+                loading="lazy"
+                className="w-8 h-8 rounded-xl object-cover object-[50%_20%] ring-1 ring-indigo-500/30 shrink-0"
+              />
               <span>{PERSONAL_INFO.fullName}</span>
             </div>
             <p className="mt-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-xl">

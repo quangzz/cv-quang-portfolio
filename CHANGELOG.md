@@ -3,7 +3,15 @@
 Mọi thay đổi đáng chú ý của portfolio Phạm Phúc Quang (`cv_quang`) được ghi tại đây.
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/), phiên bản theo [Semantic Versioning](https://semver.org/lang/vi/).
 
-## [1.3.0] - 2026-12-07 (Nháp chờ Tech Lead duyệt)
+## [1.3.1] - 2026-12-07 (Nháp chờ Tech Lead duyệt)
+
+### Thêm
+- Khối **Trải Nghiệm OmniOps AI Studio** (`#demo`) với ảnh giao diện thực tế (`/previews/omniops-studio.png`), 4 điểm trải nghiệm công khai và liên kết dùng thử trực tiếp (`https://omniops-ai-studio.vercel.app/`).
+- Nút **Dùng Thử OmniOps AI** tại Hero, mục **Demo AI** trên Navbar và thẻ dự án #1 **OmniOps AI Studio** (nâng tổng lên 13 dự án kèm nút *Dùng thử trực tiếp* & *Đặt dự án tương tự*).
+- Ảnh chân dung cá nhân (`/avatar-quang.jpg`) tích hợp tại Hero, Navbar, khu Liên hệ, Footer cùng thẻ `og:image` / `twitter:image`.
+- Header cache 1 ngày trong `vercel.json` cho `/avatar-quang.jpg` và `/previews/*`.
+
+## [1.3.0] - 2026-12-07
 
 ### Thêm
 - Chế độ song song **Thuê Freelance** (mặc định) và **Hồ sơ CV** với nút chuyển nhanh trên Navbar, Hero và thẻ liên hệ; bấm in PDF tự động xuất bản Hồ sơ CV đầy đủ ở giao diện sáng.

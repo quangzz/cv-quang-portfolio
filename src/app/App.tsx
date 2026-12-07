@@ -5,6 +5,7 @@ import { FloatingZaloButton } from './components/ui/FloatingZaloButton';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
 import { HeroBento } from './components/features/HeroBento';
+import { FeaturedDemoSection } from './components/features/FeaturedDemoSection';
 import { ServicesSection } from './components/features/ServicesSection';
 import { SkillsGrid } from './components/features/SkillsGrid';
 import { ProjectsShowcase } from './components/features/ProjectsShowcase';
@@ -24,6 +25,7 @@ const PortfolioLayout: React.FC = () => {
         <HeroBento />
         {viewMode === 'freelance' ? (
           <>
+            <FeaturedDemoSection />
             <ServicesSection />
             <ProjectsShowcase />
             <WorkflowFaqSection />
