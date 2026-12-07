@@ -214,7 +214,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
   },
 ];
 
-// 6 Dự án thực chiến tiêu biểu kèm Logo Thương hiệu & Sơ đồ kiến trúc
+// 12 Dự án thực chiến tiêu biểu kèm Logo Thương hiệu & Sơ đồ kiến trúc
 export const PROJECTS_DATA: ProjectItem[] = [
   {
     id: 'ge-vernova-multiscreen',
