@@ -9,6 +9,7 @@ import {
 // Thông tin cá nhân cốt lõi từ CV của Phạm Phúc Quang
 export const PERSONAL_INFO: PersonalInfo = {
   fullName: 'Phạm Phúc Quang',
+  avatarUrl: '/avatar-quang.jpg',
   englishRoleBadge: 'AI-Driven Engineer • Creative Technologist • IT Specialist',
   primaryTitle: 'AI-Driven Software Engineer / Creative Technologist',
   secondaryTitle: 'IT Helpdesk & System Support Specialist',

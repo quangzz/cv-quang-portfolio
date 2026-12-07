@@ -53,10 +53,23 @@ export const DirectContactCard: React.FC = () => {
   return (
     <BentoCard className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between bg-gradient-to-br from-indigo-600 via-indigo-700 to-cyan-700 text-white border-none">
       <div>
-        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-white/15 backdrop-blur-xs mb-4">
-          <Clock className="w-3.5 h-3.5" />
-          {FREELANCE_CONTACT.responseSla}
-        </span>
+        <div className="flex items-center gap-3 mb-4">
+          <img
+            src={PERSONAL_INFO.avatarUrl}
+            alt={`Ảnh đại diện ${PERSONAL_INFO.fullName}`}
+            loading="lazy"
+            className="w-12 h-12 rounded-2xl object-cover object-[50%_20%] ring-2 ring-white/40 shadow-md shrink-0"
+          />
+          <div>
+            <div className="text-sm font-extrabold text-white leading-tight">
+              {PERSONAL_INFO.fullName}
+            </div>
+            <span className="inline-flex items-center gap-1 mt-0.5 text-xs font-semibold text-indigo-100">
+              <Clock className="w-3.5 h-3.5" />
+              {FREELANCE_CONTACT.responseSla}
+            </span>
+          </div>
+        </div>
 
         <h3 className="text-2xl sm:text-3xl font-extrabold leading-tight">
           {viewMode === 'freelance'

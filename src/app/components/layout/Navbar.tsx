@@ -9,6 +9,7 @@ import {
   FileText,
 } from 'lucide-react';
 import { usePortfolio } from '../../context/PortfolioContext';
+import { PERSONAL_INFO } from '../../utils/portfolio-data';
 import { ViewMode } from '../../types/portfolio';
 
 const freelanceNavLinks = [
@@ -82,8 +83,12 @@ export const Navbar: React.FC = () => {
             className="flex items-center gap-2.5 min-w-0 group focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 rounded-xl"
             aria-label="Trang chủ Phạm Phúc Quang"
           >
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 via-cyan-500 to-amber-500 flex items-center justify-center text-white font-black text-base shadow-sm group-hover:scale-105 transition-transform shrink-0">
-              Q
+            <div className="w-9 h-9 rounded-xl p-0.5 bg-gradient-to-tr from-indigo-600 via-cyan-500 to-amber-500 shadow-sm group-hover:scale-105 transition-transform shrink-0 overflow-hidden">
+              <img
+                src={PERSONAL_INFO.avatarUrl}
+                alt=""
+                className="w-full h-full rounded-[10px] object-cover object-[50%_20%]"
+              />
             </div>
             <span className="truncate font-extrabold text-base tracking-tight text-slate-900 dark:text-white">
               Phạm Phúc Quang

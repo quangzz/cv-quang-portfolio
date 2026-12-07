@@ -49,6 +49,7 @@ export interface FaqItem {
 
 export interface PersonalInfo {
   fullName: string;
+  avatarUrl: string;
   englishRoleBadge: string;
   primaryTitle: string;
   secondaryTitle: string;

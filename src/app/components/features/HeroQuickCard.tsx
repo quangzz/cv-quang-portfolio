@@ -58,20 +58,28 @@ export const HeroQuickCard: React.FC = () => {
     <BentoCard className="lg:col-span-4 p-6 flex flex-col justify-between bg-white dark:bg-slate-900">
       <div>
         <div className="flex items-center gap-3.5 mb-5">
-          <div className="w-13 h-13 rounded-2xl bg-gradient-to-tr from-indigo-600 via-cyan-500 to-amber-400 p-0.5 shrink-0">
-            <div className="w-full h-full rounded-[14px] bg-white dark:bg-slate-950 flex items-center justify-center">
-              <span className="text-lg font-black bg-gradient-to-tr from-indigo-600 to-cyan-500 bg-clip-text text-transparent">
-                PQ
-              </span>
+          <div className="relative shrink-0">
+            <div className="w-16 h-16 sm:w-18 sm:h-18 rounded-2xl bg-gradient-to-tr from-indigo-600 via-cyan-500 to-amber-400 p-0.5 shadow-md shadow-indigo-500/15">
+              <img
+                src={PERSONAL_INFO.avatarUrl}
+                alt={`Ảnh chân dung ${PERSONAL_INFO.fullName}`}
+                className="w-full h-full rounded-[14px] object-cover object-[50%_20%]"
+              />
             </div>
+            {viewMode === 'freelance' && (
+              <span
+                title="Đang sẵn sàng nhận dự án"
+                className="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-emerald-500 ring-2 ring-white dark:ring-slate-900"
+              />
+            )}
           </div>
-          <div>
-            <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">
-              {viewMode === 'freelance' ? 'Trao đổi & chốt nhanh' : 'Liên hệ nhanh'}
+          <div className="min-w-0">
+            <h2 className="text-lg font-extrabold text-slate-900 dark:text-white leading-snug">
+              {viewMode === 'freelance' ? 'Trao đổi & chốt nhanh' : PERSONAL_INFO.fullName}
             </h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
               {viewMode === 'freelance'
-                ? 'Làm việc trực tiếp 1-1, không qua trung gian'
+                ? 'Làm việc trực tiếp 1-1 với Phạm Phúc Quang'
                 : 'Kỹ sư CNTT • Đại học Thủy Lợi'}
             </p>
           </div>
