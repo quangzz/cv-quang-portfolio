@@ -13,10 +13,10 @@ import { PERSONAL_INFO } from '../../utils/portfolio-data';
 import { ViewMode } from '../../types/portfolio';
 
 const freelanceNavLinks = [
+  { label: 'Demo AI', href: '#demo' },
   { label: 'Dịch vụ', href: '#services' },
   { label: 'Dự án', href: '#projects' },
   { label: 'Quy trình', href: '#process' },
-  { label: 'Hỏi đáp', href: '#faq' },
   { label: 'Báo giá', href: '#contact' },
 ];
 

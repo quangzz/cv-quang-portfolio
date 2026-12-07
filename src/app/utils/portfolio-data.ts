@@ -215,8 +215,34 @@ export const SKILL_GROUPS: SkillGroup[] = [
   },
 ];
 
-// 12 Dự án thực chiến tiêu biểu kèm Logo Thương hiệu & Sơ đồ kiến trúc
+// 13 Dự án & Sản phẩm thực chiến tiêu biểu kèm Logo Thương hiệu & Sơ đồ kiến trúc
 export const PROJECTS_DATA: ProjectItem[] = [
+  {
+    id: 'omniops-ai-studio',
+    brandLogo: 'omniops',
+    title: 'OmniOps AI Studio — Trung Tâm Điều Phối Multi-Agent & Growth Engine',
+    clientOrEvent: 'Sản phẩm Live Demo • Built by Phạm Phúc Quang',
+    period: '2026',
+    category: 'ai-product',
+    roleTag: 'ai-engineer',
+    badgeText: 'Live Demo • 4-Agent n8n',
+    demoUrl: 'https://omniops-ai-studio.vercel.app/',
+    architectureFlow: ['React 19 + Upload CSV', 'Express Gateway + HMAC RBAC', 'n8n 4-Agent + Dual Gemini'],
+    summary:
+      'Ứng dụng Web Product công khai cho phép trải nghiệm trực tiếp hệ thống Multi-Agent trên n8n: đối soát đơn hàng TMĐT 3 chiều bằng Code (0% sai số), phân tích App Store/Google Play Reviews để sinh kịch bản quảng cáo TikTok đạt chuẩn Brand Safety và kiểm soát tài liệu mật bằng phân quyền RBAC 6 vai trò.',
+    technicalContributions: [
+      'Xây dựng kiến trúc 3 tầng gồm giao diện quản trị (React 19, TypeScript, Tailwind CSS v4, Recharts), API Gateway & Job Logger (Node.js Express) và n8n Multi-Agent Workflow (19 nodes, Dual Gemini).',
+      'Thiết kế luồng Manager_Agent điều phối 4 Sub-Agents chuyên biệt (Data_Ops_Agent, Growth_Insight_Agent, RAG_Policy_Agent, Reporter_Critic_Agent) kèm 4 kịch bản demo chạy nhanh 1-Click.',
+      'Triển khai cơ chế kiểm soát phân quyền Server-Enforced RBAC ký mã HMAC-SHA256 cho 6 vai trò (BGĐ, Kế toán, Marketing, Sale, Kho, Product), chặn Prompt Injection truy xuất tài liệu mật.',
+    ],
+    achievements: [
+      'Mở dùng thử công khai trực tiếp trên trình duyệt không cần đăng nhập, hỗ trợ upload CSV động và xuất báo cáo CSV/Excel.',
+      'Tối ưu kiến trúc Hybrid (tính toán đối soát bằng Code 0% sai số kết hợp LLM chọn lọc) và ghi nhật ký kiểm toán đầy đủ qua Job Logs.',
+    ],
+    metrics: ['Live Demo 1-Click', '4 Sub-Agents n8n', '6-Role HMAC RBAC'],
+    techStack: ['React 19', 'TypeScript', 'Node.js Express', 'n8n Orchestrator', 'Dual Gemini AI', 'HMAC-SHA256 RBAC'],
+    accentGradient: 'from-violet-700 via-purple-600 to-indigo-600',
+  },
   {
     id: 'ge-vernova-multiscreen',
     brandLogo: 'ge-vernova',

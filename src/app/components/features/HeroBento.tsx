@@ -9,13 +9,15 @@ import {
   MessageCircle,
   ShieldCheck,
   Code2,
+  Play,
+  ExternalLink,
 } from 'lucide-react';
 import { BentoCard } from '../ui/BentoCard';
 import { Badge } from '../ui/Badge';
 import { HeroQuickCard } from './HeroQuickCard';
 import { HeroProofBar } from './HeroProofBar';
 import { PERSONAL_INFO } from '../../utils/portfolio-data';
-import { FREELANCE_CONTACT } from '../../utils/freelance-data';
+import { FEATURED_DEMO_PRODUCT, FREELANCE_CONTACT } from '../../utils/freelance-data';
 import { usePortfolio } from '../../context/PortfolioContext';
 import { RoleMode, ViewMode } from '../../types/portfolio';
 
@@ -196,6 +198,17 @@ export const HeroBento: React.FC = () => {
                 >
                   <span>Xem Gói Dịch Vụ &amp; Bảng Giá</span>
                   <ArrowRight className="w-4 h-4" />
+                </a>
+
+                <a
+                  href={FEATURED_DEMO_PRODUCT.demoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-violet-600 hover:bg-violet-700 text-white font-bold text-sm shadow-sm shadow-violet-500/20 transition-all"
+                >
+                  <Play className="w-4 h-4 fill-current" />
+                  <span>Dùng Thử OmniOps AI</span>
+                  <ExternalLink className="w-3.5 h-3.5 opacity-85" />
                 </a>
 
                 <a

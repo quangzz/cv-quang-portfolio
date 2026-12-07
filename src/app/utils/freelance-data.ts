@@ -1,9 +1,41 @@
 import {
   FaqItem,
+  FeaturedDemoProduct,
   FreelanceMetric,
   ServicePackage,
   WorkflowStep,
 } from '../types/portfolio';
+
+// Sản phẩm Live Demo công khai giúp khách hàng tự trải nghiệm trực tiếp năng lực AI & Full-Stack
+export const FEATURED_DEMO_PRODUCT: FeaturedDemoProduct = {
+  id: 'omniops-ai-studio',
+  name: 'OmniOps AI Studio',
+  subtitle: 'Multi-Agent Command Center & Growth Engine',
+  badgeText: 'Live Demo Công Khai • Không Cần Đăng Nhập',
+  demoUrl: 'https://omniops-ai-studio.vercel.app/',
+  previewImage: '/previews/omniops-studio.png',
+  summary:
+    'Trải nghiệm trực tiếp hệ thống điều phối Multi-Agent chạy trên n8n do mình tự thiết kế và phát triển: tự động đối soát đơn hàng TMĐT 3 chiều bằng Code (0% sai số), phân tích đánh giá ứng dụng để sinh kịch bản quảng cáo TikTok đạt chuẩn Brand Safety và kiểm soát tài liệu mật bằng phân quyền RBAC (HMAC-SHA256).',
+  highlights: [
+    {
+      title: '4 Kịch bản Demo 1-Click',
+      detail: 'Chạy thử ngay đối soát 5 phòng ban, phân tích App Reviews hoặc test chống Prompt Injection.',
+    },
+    {
+      title: 'Đội ngũ 4 Sub-Agents (n8n)',
+      detail: 'Manager_Agent điều phối động Data_Ops, Growth_Insight, RAG_Policy và Reporter_Critic.',
+    },
+    {
+      title: 'Upload CSV & Đối soát thực',
+      detail: 'Chuyển bộ dữ liệu mẫu/Stress Test hoặc tải file CSV để đối chiếu doanh thu – ví sàn tức thì.',
+    },
+    {
+      title: '6 Vai trò RBAC (HMAC-SHA256)',
+      detail: 'Chuyển đổi nhanh giữa BGĐ, Kế toán, Sale, Kho để kiểm chứng cơ chế chặn tài liệu mật.',
+    },
+  ],
+  techStack: ['React 19', 'TypeScript', 'Node.js Express', 'n8n Multi-Agent', 'Dual Gemini AI', 'HMAC-SHA256 RBAC'],
+};
 
 // Kênh liên hệ chốt nhanh cho khách hàng Freelance tại Việt Nam
 export const FREELANCE_CONTACT = {
@@ -19,9 +51,9 @@ export const FREELANCE_CONTACT = {
 // 4 Chỉ số chứng minh năng lực dành cho khách hàng mua dịch vụ
 export const FREELANCE_METRICS: FreelanceMetric[] = [
   {
-    label: 'Dự án thực chiến',
-    value: '12+ Dự án',
-    description: 'Triển khai thực tế cho tập đoàn quốc tế, ngân hàng, FMCG và sự kiện quy mô lớn',
+    label: 'Dự án & Sản phẩm',
+    value: '13+ Dự án',
+    description: 'Triển khai thực tế cho tập đoàn quốc tế, ngân hàng, FMCG và sản phẩm AI tự chủ',
     accentColor: 'from-indigo-500 to-cyan-500',
   },
   {
@@ -105,7 +137,7 @@ export const SERVICE_PACKAGES: ServicePackage[] = [
       'Dashboard quản lý lịch sử hội thoại, phân quyền người dùng và kiểm soát chi phí API',
       'Đóng gói Docker + Reverse Proxy SSL bảo mật, chạy trên Cloud hoặc Server riêng',
     ],
-    referenceClients: ['DocNhanh (Báo Công Thương)', 'Triển Lãm Quốc Gia 80 Năm'],
+    referenceClients: ['OmniOps AI Studio', 'DocNhanh (Báo Công Thương)', 'Triển Lãm Quốc Gia 80 Năm'],
   },
   {
     id: 'it-gpu-event-infra',
