@@ -9,7 +9,12 @@ export type BrandLogoKey =
   | 'urah-trian-infra'
   | 'urah-network'
   | 'trian-corp'
-  | 'tlu-university';
+  | 'tlu-university'
+  | 'msb'
+  | 'nestle-milo'
+  | 'techcomlife'
+  | 'docnhanh'
+  | 'cung-ai';
 
 interface BrandLogoProps {
   brandKey: BrandLogoKey;
@@ -20,6 +25,8 @@ interface BrandLogoProps {
 interface BrandMeta {
   logoSrc: string;
   secondaryLogoSrc?: string;
+  secondaryLogoAlt?: string;
+  secondaryImgClassName?: string;
   name: string;
   subLabel: string;
   imgClassName: string;
@@ -36,6 +43,7 @@ const BRAND_META_MAP: Record<BrandLogoKey, BrandMeta> = {
   'ensure-gold': {
     logoSrc: '/logos/ensure-gold.svg',
     secondaryLogoSrc: '/logos/abbott.svg',
+    secondaryLogoAlt: 'Abbott',
     name: 'Ensure Gold',
     subLabel: 'Abbott Vietnam',
     imgClassName: 'h-4 sm:h-5 w-auto object-contain',
@@ -82,6 +90,39 @@ const BRAND_META_MAP: Record<BrandLogoKey, BrandMeta> = {
     subLabel: 'Kỹ Sư CNTT (2019-2026)',
     imgClassName: 'h-7 sm:h-8 w-7 sm:w-8 rounded-full object-contain',
   },
+  msb: {
+    logoSrc: '/logos/msb.png',
+    name: 'MSB (Maritime Bank)',
+    subLabel: 'Tạp Chí Di Sản & AI Music',
+    imgClassName: 'h-5 sm:h-6 w-auto object-contain',
+  },
+  'nestle-milo': {
+    logoSrc: '/logos/nestle-milo.png',
+    name: 'Nestlé MILO',
+    subLabel: 'AI Voice & Video Engine',
+    imgClassName: 'h-6 sm:h-7 w-auto object-contain',
+  },
+  techcomlife: {
+    logoSrc: '/logos/techcomlife.png',
+    name: 'TechcomLife',
+    subLabel: 'AI Video & Dual Analytics',
+    imgClassName: 'h-4 sm:h-5 w-auto object-contain',
+  },
+  docnhanh: {
+    logoSrc: '/logos/docnhanh.svg',
+    name: 'DocNhanh',
+    subLabel: 'AI CMS • Báo Công Thương',
+    imgClassName: 'h-7 sm:h-8 w-7 sm:w-8 object-contain',
+  },
+  'cung-ai': {
+    logoSrc: '/logos/cung-ai.svg',
+    secondaryLogoSrc: '/logos/unikon.png',
+    secondaryLogoAlt: 'Unikon',
+    secondaryImgClassName: 'h-5 sm:h-6 w-auto object-contain',
+    name: 'CLB Cùng AI',
+    subLabel: 'Unikon • AI SME',
+    imgClassName: 'h-7 sm:h-8 w-7 sm:w-8 object-contain',
+  },
 };
 
 const sizeContainerClasses = {
@@ -103,7 +144,9 @@ export const BrandLogoBadge: React.FC<BrandLogoProps> = ({
     brandKey === 'ensure-gold' ||
     brandKey === 'ai-for-good' ||
     brandKey === 'urah-network' ||
-    brandKey === 'urah-trian-infra';
+    brandKey === 'urah-trian-infra' ||
+    brandKey === 'docnhanh' ||
+    brandKey === 'cung-ai';
 
   return (
     <div
@@ -114,9 +157,9 @@ export const BrandLogoBadge: React.FC<BrandLogoProps> = ({
         {meta.secondaryLogoSrc && (
           <img
             src={meta.secondaryLogoSrc}
-            alt={showLabel ? '' : 'Abbott'}
+            alt={showLabel ? '' : (meta.secondaryLogoAlt ?? '')}
             loading="lazy"
-            className="h-4 sm:h-4.5 w-auto object-contain"
+            className={meta.secondaryImgClassName ?? 'h-4 sm:h-4.5 w-auto object-contain'}
           />
         )}
         <img

@@ -214,7 +214,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
   },
 ];
 
-// 6 Dự án thực chiến tiêu biểu kèm Logo Thương hiệu & Sơ đồ kiến trúc
+// 12 Dự án thực chiến tiêu biểu kèm Logo Thương hiệu & Sơ đồ kiến trúc
 export const PROJECTS_DATA: ProjectItem[] = [
   {
     id: 'ge-vernova-multiscreen',
@@ -365,6 +365,156 @@ export const PROJECTS_DATA: ProjectItem[] = [
     metrics: ['< 3m Ticket SLA', '100% Office Uptime', 'GPU & Jetson Setup'],
     techStack: ['LAN/Wi-Fi Networking', 'ZKTeco / Ronald Jack', 'NVIDIA Jetson Nano', 'Workstation GPU', 'Windows/Linux'],
     accentGradient: 'from-violet-600 via-purple-600 to-indigo-600',
+  },
+  {
+    id: 'msb-heritage-music',
+    brandLogo: 'msb',
+    title: 'Hệ Sinh Thái Chiến Dịch AI "Vươn Tầm Từ Di Sản" – Tạp Chí Di Sản & AI Music Game',
+    clientOrEvent: 'Ngân hàng TMCP Hàng Hải Việt Nam (MSB)',
+    period: '2026',
+    category: 'ai-product',
+    roleTag: 'ai-engineer',
+    badgeText: '3.59M+ TikTok Interactions',
+    architectureFlow: ['Multi-SPA React + Vite', 'LLM Lyrics + AI Voice/Music', 'Brand Safety & TikTok Sync'],
+    summary:
+      'Phát triển hệ thống Web tương tác cho chuỗi 2 chiến dịch AI trọng điểm của ngân hàng MSB: "Lên Bìa Tạp Chí Di Sản Tương Lai" (tạo ảnh bìa tạp chí cá nhân hóa bằng AI) và "MSB AI Music Game – Cùng Quang Hùng MasterD Viết Tiếp Di Sản" (sáng tác lời ca khúc, tổng hợp giọng hát AI và kết xuất MV âm nhạc).',
+    technicalContributions: [
+      'Xây dựng kiến trúc Multi-SPA bằng React, TypeScript, Vite, Tailwind CSS v4 triển khai trên Firebase Hosting & Global CDN.',
+      'Phát triển pipeline Backend tích hợp LLM sinh lời nhạc, AI Voice/Music synthesis ghép nối giai điệu gốc và bộ lọc kiểm duyệt Brand Safety đa tầng.',
+      'Tự động kết xuất video lyric, hệ thống bình chọn (Voting) kèm thu thập và đồng bộ số liệu tương tác bài thi trên TikTok.',
+    ],
+    achievements: [
+      'Phục vụ ổn định hơn 10,500+ lượt truy cập, khởi tạo thành công 2,729 bìa tạp chí AI và 4,068 bài nhạc/video AI.',
+      'Thu hút 257 video dự thi trên TikTok đạt tổng cộng hơn 3,59 triệu lượt tương tác (Likes, Shares, Comments).',
+    ],
+    metrics: ['4,068 AI Music Videos', '2,729 AI Covers', '3.59M+ TikTok Reach'],
+    techStack: ['React', 'TypeScript', 'Tailwind v4', 'LLM & AI Audio', 'Brand Safety', 'Firebase Hosting'],
+    accentGradient: 'from-orange-600 via-red-600 to-rose-600',
+  },
+  {
+    id: 'nestle-milo-2026',
+    brandLogo: 'nestle-milo',
+    title: 'Hệ Thống Tạo Video & Giọng Nói AI – Chiến Dịch "Cùng MILO Cổ Vũ Tới Cùng"',
+    clientOrEvent: 'Nestlé Việt Nam (MILO)',
+    period: '2026',
+    category: 'ai-product',
+    roleTag: 'ai-engineer',
+    badgeText: 'OWASP ASVS Level 2',
+    architectureFlow: ['React 19 + HMAC OTP', 'ElevenLabs v3 + OpenCV/MediaPipe', 'FFmpeg 4-Thread Full HD'],
+    summary:
+      'Nền tảng Web App tương tác cho chiến dịch của Nestlé Việt Nam, cho phép người dùng tải ảnh chân dung và chọn chủ đề để AI tự động sinh giọng đọc cổ vũ cá nhân hóa, đồng thời ghép mặt chuyển động vào video/karaoke Full HD.',
+    technicalContributions: [
+      'Phát triển Frontend (React 19, TypeScript) và Backend Media Engine (Node.js Express kết hợp Python OpenCV, MediaPipe, PyTorch, FFmpeg 4 luồng) trên Google Cloud VM & Platform.sh.',
+      'Tích hợp ElevenLabs TTS (eleven_v3) sinh giọng nói AI cá nhân hóa và cổng xác thực OTP Zalo ZNS/Voice Call ký mã HMAC-SHA256 chống bot bào mòn ngân sách API.',
+      'Triển khai bộ lọc Brand Safety đa tầng kiểm duyệt khuôn mặt chính khách/nhạy cảm và từ cấm.',
+    ],
+    achievements: [
+      'Vượt qua 100% quy trình kiểm định bảo mật doanh nghiệp của Nestlé (OWASP ASVS v4.0.3 Level 2 & OWASP API Security Top 10).',
+      'Tối ưu hóa tốc độ kết xuất video Full HD đa luồng và phân phối mượt mà qua Firebase Storage.',
+    ],
+    metrics: ['100% OWASP Passed', 'ElevenLabs v3 TTS', 'Full HD Multi-thread'],
+    techStack: ['React 19', 'Node.js', 'Python OpenCV/MediaPipe', 'ElevenLabs TTS', 'FFmpeg', 'GCP VM / Platform.sh'],
+    accentGradient: 'from-emerald-600 via-green-600 to-lime-500',
+  },
+  {
+    id: 'nutifood-bridge-2026',
+    brandLogo: 'nutifood',
+    title: 'Nền Tảng Tương Tác QR Code "Cầu Đi Bộ Nutifood" – Bản Đồ Tọa Độ & Ảnh/Video AI',
+    clientOrEvent: 'Chiến dịch Cầu Đi Bộ Nutifood 2026',
+    period: '2026',
+    category: 'interactive-event',
+    roleTag: 'ai-engineer',
+    badgeText: '29M+ QR Database',
+    architectureFlow: ['29M QR SQLite (<200ms)', 'Gemini AI Safety + Resume Flow', 'Bridge Coordinate Map + 2FA Admin'],
+    summary:
+      'Nền tảng Web tương tác quy mô lớn cho dự án Cầu Đi Bộ của Nutifood, nơi người dùng quét mã QR định danh, xác thực OTP để nhận tọa độ vị trí riêng trên bản đồ mặt cầu, đồng thời tạo ảnh thẻ có tọa độ và video AI cá nhân hóa.',
+    technicalContributions: [
+      'Thiết kế kiến trúc Backend (Express, TypeScript, Docker trên GCP VM) tối ưu hóa truy vấn cơ sở dữ liệu SQLite quy mô 29 triệu bản ghi mã QR (3GB) với độ trễ dưới 200ms.',
+      'Xây dựng cơ chế khôi phục hành trình thông minh (QR Resume Flow), kiểm duyệt hình ảnh/tên tự động bằng Gemini AI và thuật toán ghim tọa độ trực quan trên bản đồ mặt cầu.',
+      'Phát triển hệ thống Admin Dashboard bảo mật 2 lớp (Argon2id + TOTP 2FA) phục vụ giám sát thời gian thực, tra cứu log và xuất báo cáo.',
+    ],
+    achievements: [
+      'Đảm bảo trải nghiệm liền mạch 100% ngay cả khi người dùng thoát trang giữa chừng và quét lại mã QR.',
+      'Xử lý truy vấn tức thì trên tập dữ liệu 29 triệu mã QR và bảo vệ toàn diện dữ liệu cá nhân bằng HMAC-SHA256.',
+    ],
+    metrics: ['29M+ QR Records', '< 200ms Query Time', 'TOTP 2FA Dashboard'],
+    techStack: ['React 19', 'Express + TypeScript', 'SQLite (29M rows)', 'Gemini AI', 'Docker / GCP', 'Argon2id + 2FA'],
+    accentGradient: 'from-teal-600 via-cyan-600 to-blue-600',
+  },
+  {
+    id: 'techcomlife-ai-campaign',
+    brandLogo: 'techcomlife',
+    title: 'Hệ Thống Tạo Ảnh/Video AI Theo Trang Phục & Dual-Source Real-time Dashboard',
+    clientOrEvent: 'Chiến dịch TechcomLife (Tết 2026 & 8/3)',
+    period: '2026',
+    category: 'analytics-miniapp',
+    roleTag: 'ai-engineer',
+    badgeText: 'Zalo & FB Dual-Source',
+    architectureFlow: ['Reference Outfit & Transition AI', 'Zalo Mini App + FB Chatfuel', 'Real-time Funnel Dashboard'],
+    summary:
+      'Giải pháp tạo ảnh và video chuyển cảnh AI giữ nguyên nhận diện khuôn mặt theo trang phục tham chiếu (Reference Outfit & Start/End Frame Pipeline) cho chuỗi chiến dịch Tết 2026 & 8/3 của TechcomLife, đi kèm Dashboard hợp nhất dữ liệu thời gian thực từ Zalo Mini App và Facebook.',
+    technicalContributions: [
+      'Xây dựng pipeline sinh ảnh/video chuyển cảnh AI (Before – Transition – After) theo trang phục và bối cảnh thương hiệu cho 4 chủ đề Tết (Tết Bình An, Sức Khỏe Vàng, Sống Giàu Sang, Tâm Bình Khang) và 7 kịch bản 8/3.',
+      'Thiết kế cổng hợp nhất dữ liệu đa kênh (Zalo Mini App & Facebook Chatfuel API) chuẩn hóa trạng thái người dùng, phễu chuyển đổi và phân bổ tương tác theo khung giờ.',
+      'Phát triển trang quản trị Real-time Campaign Dashboard hỗ trợ lọc đa chiều theo nguồn kênh, chủ đề, ngày chiến dịch và xuất báo cáo trực tiếp.',
+    ],
+    achievements: [
+      'Đồng bộ xuyên suốt dữ liệu tương tác đa kênh (Zalo & Facebook) trên một giao diện giám sát tập trung cho đội ngũ vận hành chiến dịch.',
+      'Đảm bảo tính nhất quán nhận diện thương hiệu TechcomLife trên toàn bộ khung hình đầu – cuối và lớp phủ tagline video kết xuất.',
+    ],
+    metrics: ['Zalo + FB Dual-Source', '11 Chủ đề AI Tết & 8/3', 'Real-time Funnel'],
+    techStack: ['Generative Image/Video AI', 'Reference Outfit Pipeline', 'Zalo Mini App', 'Chatfuel API', 'PHP / JS Analytics', 'Chart UI'],
+    accentGradient: 'from-red-600 via-rose-600 to-amber-500',
+  },
+  {
+    id: 'docnhanh-ai-cms',
+    brandLogo: 'docnhanh',
+    title: 'Hệ Thống Quản Lý, Quét Tin & Sản Xuất Nội Dung Báo Chí Bằng AI – DocNhanh',
+    clientOrEvent: 'Dự án AI CMS Báo Công Thương (DocNhanh)',
+    period: '2025',
+    category: 'ai-product',
+    roleTag: 'ai-engineer',
+    badgeText: 'FastAPI + Celery + Traefik',
+    architectureFlow: ['Scan Jobs & URL Scraper', 'FastAPI + Celery + OpenAI', 'Docker & Traefik Auto-SSL'],
+    summary:
+      'Nền tảng quản trị và hỗ trợ sản xuất tin bài thông minh giúp tự động quét nguồn tin định kỳ, bóc tách nội dung từ URL, tóm tắt và sinh bài viết chuẩn báo chí bằng AI kèm thông báo trạng thái thời gian thực.',
+    technicalContributions: [
+      'Phát triển giao diện quản trị biên tập đa phân hệ (Scan Jobs, URL-to-Article, Article Workbench, Usage Dashboard & phân quyền RBAC) bằng React, TypeScript và Tailwind CSS.',
+      'Xây dựng kiến trúc Backend bất đồng bộ kết hợp Python FastAPI, PostgreSQL 15, Redis 7, Celery Worker xử lý tác vụ OpenAI API nền và WebSocket đẩy thông báo thời gian thực.',
+      "Đóng gói toàn bộ hệ thống bằng Docker Compose tích hợp Nginx và Reverse Proxy Traefik v2.10 tự động cấp phát chứng chỉ bảo mật Let's Encrypt SSL.",
+    ],
+    achievements: [
+      'Tự động hóa quy trình từ khâu quét tin nguồn, trích xuất dữ liệu web (BeautifulSoup/trafilatura) đến biên tập bản thảo AI trên một luồng làm việc thống nhất.',
+      'Vận hành tách biệt hàng đợi tác vụ nặng qua Celery & Redis, giữ phản hồi giao diện biên tập mượt mà và theo dõi chi phí token minh bạch.',
+    ],
+    metrics: ['FastAPI + Celery Queue', 'WebSocket Real-time', 'Traefik Auto-SSL'],
+    techStack: ['React', 'TypeScript', 'Python FastAPI', 'PostgreSQL & Redis', 'Celery', 'Docker & Traefik'],
+    accentGradient: 'from-slate-800 via-blue-700 to-indigo-600',
+  },
+  {
+    id: 'cung-ai-sme-ecosystem',
+    brandLogo: 'cung-ai',
+    title: 'Hệ Sinh Thái Landing Page & Cổng Quản Trị Chuyển Đổi AI Cho Doanh Nghiệp – CLB Cùng AI',
+    clientOrEvent: 'CLB Cùng AI • Unikon & AI SME Workshop',
+    period: '2025 - 2026',
+    category: 'ai-product',
+    roleTag: 'ai-engineer',
+    badgeText: 'SME AI Transformation',
+    architectureFlow: ['Next.js Multi-Landing UI', 'Admin Portal & Content Config', 'Tally / Google Sheets Sync'],
+    summary:
+      'Hệ sinh thái trang đích chuyển đổi cao và cổng nội dung phục vụ chuỗi chương trình đào tạo thực chiến "AI Mindset for SME Leaders & Solopreneurs" và CLB Cùng AI của Unikon.',
+    technicalContributions: [
+      'Thiết kế và lập trình hệ thống Multi-Landing Page bằng Next.js (App Router), TypeScript, Tailwind CSS và Framer Motion tối ưu tốc độ tải tĩnh và điểm chuyển đổi trên thiết bị di động.',
+      'Xây dựng phân hệ quản trị nội dung (Admin Portal) cho phép cập nhật linh hoạt lịch khai giảng, thông tin diễn giả, bảng giá ưu đãi nhóm và cấu hình khóa học không cần sửa mã nguồn.',
+      'Tích hợp biểu mẫu đăng ký đồng bộ tự động dữ liệu học viên về Google Sheets và hệ thống quản lý phễu tư vấn.',
+    ],
+    achievements: [
+      'Chuẩn hóa bộ giao diện nhận diện cho chuỗi chương trình đào tạo Agentic Vision – Agentic Workflow – Agentic Business và cộng đồng CLB Cùng AI.',
+      'Rút ngắn thời gian ra mắt trang đích cho từng đợt mở lớp nhờ kiến trúc component tái sử dụng và quy trình Vibe Coding.',
+    ],
+    metrics: ['Next.js App Router', 'Dynamic Admin Config', 'Google Sheets Sync'],
+    techStack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'Google Sheets API'],
+    accentGradient: 'from-sky-700 via-indigo-700 to-amber-500',
   },
 ];
 
