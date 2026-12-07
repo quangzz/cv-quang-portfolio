@@ -227,6 +227,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
     roleTag: 'ai-engineer',
     badgeText: 'Live Demo • 4-Agent n8n',
     demoUrl: 'https://omniops-ai-studio.vercel.app/',
+    isFeatured: true,
     architectureFlow: ['React 19 + Upload CSV', 'Express Gateway + HMAC RBAC', 'n8n 4-Agent + Dual Gemini'],
     summary:
       'Ứng dụng Web Product công khai cho phép trải nghiệm trực tiếp hệ thống Multi-Agent trên n8n: đối soát đơn hàng TMĐT 3 chiều bằng Code (0% sai số), phân tích App Store/Google Play Reviews để sinh kịch bản quảng cáo TikTok đạt chuẩn Brand Safety và kiểm soát tài liệu mật bằng phân quyền RBAC 6 vai trò.',
@@ -246,6 +247,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
   {
     id: 'ge-vernova-multiscreen',
     brandLogo: 'ge-vernova',
+    isFeatured: true,
     title: 'Hệ Thống Web Tương Tác Đa Màn Hình Thời Gian Thực',
     clientOrEvent: 'Sự kiện Tập đoàn GE Vernova',
     period: '2025 - 2026',
@@ -271,6 +273,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
   {
     id: 'ensure-gold-zalo-miniapp',
     brandLogo: 'ensure-gold',
+    isFeatured: true,
     title: 'Zalo Mini App Tạo Video Chúc Mừng AI & Real-time Tracking Dashboard',
     clientOrEvent: 'Chiến dịch Ensure Gold Vietnam (Abbott)',
     period: '2025',
@@ -396,6 +399,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
   {
     id: 'msb-heritage-music',
     brandLogo: 'msb',
+    isFeatured: true,
     title: 'Hệ Sinh Thái Chiến Dịch AI "Vươn Tầm Từ Di Sản" – Tạp Chí Di Sản & AI Music Game',
     clientOrEvent: 'Ngân hàng TMCP Hàng Hải Việt Nam (MSB)',
     period: '2026',
@@ -421,6 +425,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
   {
     id: 'nestle-milo-2026',
     brandLogo: 'nestle-milo',
+    isFeatured: true,
     title: 'Hệ Thống Tạo Video & Giọng Nói AI – Chiến Dịch "Cùng MILO Cổ Vũ Tới Cùng"',
     clientOrEvent: 'Nestlé Việt Nam (MILO)',
     period: '2026',
@@ -446,6 +451,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
   {
     id: 'nutifood-bridge-2026',
     brandLogo: 'nutifood',
+    isFeatured: true,
     title: 'Nền Tảng Tương Tác QR Code "Cầu Đi Bộ Nutifood" – Bản Đồ Tọa Độ & Ảnh/Video AI',
     clientOrEvent: 'Chiến dịch Cầu Đi Bộ Nutifood 2026',
     period: '2026',

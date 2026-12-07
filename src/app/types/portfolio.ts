@@ -118,6 +118,7 @@ export interface ProjectItem {
   accentGradient: string;
   badgeText: string;
   demoUrl?: string;
+  isFeatured?: boolean;
 }
 
 export interface ExperienceItem {
