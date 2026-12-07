@@ -1,5 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { flushSync } from 'react-dom';
+import { ChevronDown, ChevronUp } from 'lucide-react';
 import { SectionHeader } from '../ui/SectionHeader';
 import { ProjectCard } from './ProjectCard';
 import { PROJECTS_DATA } from '../../utils/portfolio-data';
@@ -8,6 +9,8 @@ import { usePortfolio } from '../../context/PortfolioContext';
 import { ProjectItem } from '../../types/portfolio';
 
 type ProjectFilter = 'all' | 'ai-product' | 'interactive-event' | 'analytics-miniapp' | 'it-infrastructure';
+
+const FEATURED_LIMIT = 6;
 
 const filterButtons: { id: ProjectFilter; label: string }[] = [
   { id: 'all', label: `Tất cả dự án (${PROJECTS_DATA.length})` },
@@ -40,8 +43,9 @@ export const ProjectsShowcase: React.FC = () => {
   const { viewMode, roleMode, setRoleMode, requestQuote } = usePortfolio();
   const [selectedCategory, setSelectedCategory] = useState<ProjectFilter>('all');
   const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
+  const [showAllProjects, setShowAllProjects] = useState(false);
 
-  // Mở khóa bộ lọc đồng bộ khi bấm vào liên kết neo #project-* để thẻ có mặt trong DOM trước khi cuộn
+  // Mở khóa bộ lọc & danh sách đồng bộ khi bấm vào liên kết neo #project-* để thẻ có mặt trong DOM trước khi cuộn
   useEffect(() => {
     const handler = (e: MouseEvent) => {
       const a = (e.target as Element).closest('a[href^="#project-"]');
@@ -49,6 +53,7 @@ export const ProjectsShowcase: React.FC = () => {
         flushSync(() => {
           setSelectedCategory('all');
           setRoleMode('all');
+          setShowAllProjects(true);
         });
       }
     };
@@ -72,15 +77,35 @@ export const ProjectsShowcase: React.FC = () => {
     });
   };
 
-  const filteredProjects = PROJECTS_DATA.filter((project) => {
-    if (selectedCategory !== 'all' && project.category !== selectedCategory) {
-      return false;
+  // Lọc dự án theo danh mục & vai trò; ưu tiên xếp 6 dự án nổi bật lên đầu ở chế độ Freelance
+  const filteredProjects = useMemo(() => {
+    const matched = PROJECTS_DATA.filter((project) => {
+      if (selectedCategory !== 'all' && project.category !== selectedCategory) {
+        return false;
+      }
+      if (viewMode === 'cv' && roleMode !== 'all') {
+        return project.roleTag === roleMode || project.roleTag === 'all';
+      }
+      return true;
+    });
+
+    if (viewMode === 'freelance' && selectedCategory === 'all') {
+      return [...matched].sort((a, b) => Number(Boolean(b.isFeatured)) - Number(Boolean(a.isFeatured)));
     }
-    if (viewMode === 'cv' && roleMode !== 'all') {
-      return project.roleTag === roleMode || project.roleTag === 'all';
-    }
-    return true;
-  });
+    return matched;
+  }, [selectedCategory, viewMode, roleMode]);
+
+  const canCollapse =
+    viewMode === 'freelance' &&
+    selectedCategory === 'all' &&
+    filteredProjects.length > FEATURED_LIMIT;
+
+  const visibleProjects =
+    canCollapse && !showAllProjects
+      ? filteredProjects.slice(0, FEATURED_LIMIT)
+      : filteredProjects;
+
+  const hiddenCount = filteredProjects.length - visibleProjects.length;
 
   return (
     <section id="projects" className="py-10 md:py-20">
@@ -133,19 +158,47 @@ export const ProjectsShowcase: React.FC = () => {
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
-          {filteredProjects.map((project, index) => (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              index={index}
-              isExpanded={Boolean(expandedIds[project.id])}
-              viewMode={viewMode}
-              onToggleExpand={toggleProjectDetails}
-              onRequestSimilar={handleRequestSimilar}
-            />
-          ))}
-        </div>
+        <>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
+            {visibleProjects.map((project, index) => (
+              <ProjectCard
+                key={project.id}
+                project={project}
+                index={index}
+                isExpanded={Boolean(expandedIds[project.id])}
+                viewMode={viewMode}
+                onToggleExpand={toggleProjectDetails}
+                onRequestSimilar={handleRequestSimilar}
+              />
+            ))}
+          </div>
+
+          {/* Nút mở rộng / thu gọn danh sách 13 dự án ở chế độ Freelance */}
+          {canCollapse && (
+            <div className="mt-7 flex justify-center print:hidden">
+              <button
+                type="button"
+                aria-expanded={showAllProjects}
+                onClick={() => setShowAllProjects((prev) => !prev)}
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-white dark:bg-slate-900 hover:bg-indigo-50 dark:hover:bg-slate-800 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800/80 font-bold text-sm shadow-xs transition-all cursor-pointer"
+              >
+                {showAllProjects ? (
+                  <>
+                    <span>Thu gọn lại {FEATURED_LIMIT} dự án nổi bật</span>
+                    <ChevronUp className="w-4 h-4" />
+                  </>
+                ) : (
+                  <>
+                    <span>
+                      Xem toàn bộ {filteredProjects.length} dự án (+{hiddenCount} dự án khác)
+                    </span>
+                    <ChevronDown className="w-4 h-4" />
+                  </>
+                )}
+              </button>
+            </div>
+          )}
+        </>
       )}
     </section>
   );

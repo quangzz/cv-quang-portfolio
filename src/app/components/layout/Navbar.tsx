@@ -38,11 +38,13 @@ export const Navbar: React.FC = () => {
   const { theme, toggleTheme, viewMode, setViewMode, printCvPdf } = usePortfolio();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const navLinks = viewMode === 'freelance' ? freelanceNavLinks : cvNavLinks;
-  const [activeId, setActiveId] = useState<string>(navLinks[0].href.replace(/^#/, ''));
+  const [activeId, setActiveId] = useState<string>('hero');
 
   useEffect(() => {
-    const sectionIds = navLinks.map((item) => item.href.replace(/^#/, ''));
-    setActiveId(sectionIds[0]);
+    const sectionIds = Array.from(
+      new Set(['hero', ...navLinks.map((item) => item.href.replace(/^#/, ''))])
+    );
+    setActiveId('hero');
 
     const observer = new IntersectionObserver(
       (entries) => {
