@@ -1,11 +1,26 @@
-import React, { createContext, useContext, useState, useEffect, useMemo } from 'react';
-import { RoleMode } from '../types/portfolio';
+import React, {
+  createContext,
+  useContext,
+  useState,
+  useEffect,
+  useMemo,
+  useCallback,
+  useRef,
+} from 'react';
+import { flushSync } from 'react-dom';
+import { RoleMode, ServiceInquiryPrefill, ViewMode } from '../types/portfolio';
 
 interface PortfolioContextValue {
   theme: 'light' | 'dark';
   toggleTheme: () => void;
+  viewMode: ViewMode;
+  setViewMode: (mode: ViewMode) => void;
   roleMode: RoleMode;
   setRoleMode: (mode: RoleMode) => void;
+  inquiryPrefill: ServiceInquiryPrefill | null;
+  setInquiryPrefill: (prefill: ServiceInquiryPrefill | null) => void;
+  requestQuote: (prefill: ServiceInquiryPrefill) => void;
+  printCvPdf: () => void;
   isMounted: boolean;
 }
 
@@ -27,7 +42,7 @@ function safeSet(key: string, value: string): void {
   }
 }
 
-// Provider quản lý giao diện Sáng/Tối và chế độ hiển thị hồ sơ tuân thủ chuẩn an ninh URAH Network
+// Provider quản lý giao diện Sáng/Tối, chế độ Freelance/CV và ngữ cảnh yêu cầu báo giá
 export const PortfolioProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [isMounted, setIsMounted] = useState(false);
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
@@ -40,7 +55,19 @@ export const PortfolioProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     return 'light';
   });
 
+  const [viewMode, setViewModeState] = useState<ViewMode>(() => {
+    if (typeof window !== 'undefined') {
+      const savedMode = safeGet('quang_portfolio_view_mode');
+      if (savedMode === 'freelance' || savedMode === 'cv') {
+        return savedMode;
+      }
+    }
+    return 'freelance';
+  });
+
   const [roleMode, setRoleMode] = useState<RoleMode>('all');
+  const [inquiryPrefill, setInquiryPrefill] = useState<ServiceInquiryPrefill | null>(null);
+  const restoreViewAfterPrintRef = useRef<ViewMode | null>(null);
 
   // Auto-wipe các khóa token nhạy cảm cũ trong localStorage theo chuẩn CWE-522 (frontend-security-audit)
   useEffect(() => {
@@ -68,7 +95,12 @@ export const PortfolioProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     safeSet('quang_portfolio_theme', theme);
   }, [theme]);
 
-  // Chuyển sang giao diện sáng khi in PDF và khôi phục lại sau khi in
+  const setViewMode = useCallback((mode: ViewMode) => {
+    setViewModeState(mode);
+    safeSet('quang_portfolio_view_mode', mode);
+  }, []);
+
+  // Chuyển sang giao diện sáng khi in PDF và khôi phục lại trạng thái sau khi in
   useEffect(() => {
     const handleBeforePrint = () => {
       document.documentElement.classList.remove('dark');
@@ -78,6 +110,11 @@ export const PortfolioProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         document.documentElement.classList.add('dark');
       } else {
         document.documentElement.classList.remove('dark');
+      }
+      if (restoreViewAfterPrintRef.current) {
+        const prevMode = restoreViewAfterPrintRef.current;
+        restoreViewAfterPrintRef.current = null;
+        setViewModeState(prevMode);
       }
     };
 
@@ -89,19 +126,55 @@ export const PortfolioProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     };
   }, [theme]);
 
-  const toggleTheme = () => {
+  const toggleTheme = useCallback(() => {
     setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
-  };
+  }, []);
+
+  // Chọn nhanh gói dịch vụ hoặc dự án tham chiếu rồi cuộn mượt tới biểu mẫu báo giá
+  const requestQuote = useCallback((prefill: ServiceInquiryPrefill) => {
+    setInquiryPrefill(prefill);
+    const contactEl = document.getElementById('contact');
+    if (contactEl) {
+      contactEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, []);
+
+  // In hoặc xuất hồ sơ CV dạng PDF đầy đủ kể cả khi đang ở chế độ Freelance
+  const printCvPdf = useCallback(() => {
+    if (viewMode !== 'cv') {
+      restoreViewAfterPrintRef.current = viewMode;
+      flushSync(() => {
+        setViewModeState('cv');
+      });
+    }
+    window.print();
+  }, [viewMode]);
 
   const contextValue = useMemo(
     () => ({
       theme,
       toggleTheme,
+      viewMode,
+      setViewMode,
       roleMode,
       setRoleMode,
+      inquiryPrefill,
+      setInquiryPrefill,
+      requestQuote,
+      printCvPdf,
       isMounted,
     }),
-    [theme, roleMode, isMounted]
+    [
+      theme,
+      toggleTheme,
+      viewMode,
+      setViewMode,
+      roleMode,
+      inquiryPrefill,
+      requestQuote,
+      printCvPdf,
+      isMounted,
+    ]
   );
 
   return <PortfolioContext.Provider value={contextValue}>{children}</PortfolioContext.Provider>;

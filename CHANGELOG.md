@@ -3,6 +3,22 @@
 Mọi thay đổi đáng chú ý của portfolio Phạm Phúc Quang (`cv_quang`) được ghi tại đây.
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/), phiên bản theo [Semantic Versioning](https://semver.org/lang/vi/).
 
+## [1.3.0] - 2026-12-07 (Nháp chờ Tech Lead duyệt)
+
+### Thêm
+- Chế độ song song **Thuê Freelance** (mặc định) và **Hồ sơ CV** với nút chuyển nhanh trên Navbar, Hero và thẻ liên hệ; bấm in PDF tự động xuất bản Hồ sơ CV đầy đủ ở giao diện sáng.
+- Khu vực **Gói Dịch Vụ & Bảng Giá Tham Khảo** (`#services`) gồm 4 gói đóng gói rõ hạng mục bàn giao, thời gian và khoảng giá khởi điểm (`Từ 4 triệu` đến `Từ 25 triệu VNĐ`) kèm nút chọn nhận báo giá.
+- Khu vực **Quy trình hợp tác 4 bước** (`#process`) và **Câu hỏi thường gặp** (`#faq`) dạng accordion giải đáp thanh toán, mã nguồn, chi phí API/hosting, bảo hành và NDA.
+- Nút **Đặt dự án tương tự** trên từng thẻ dự án trong chế độ Freelance (tự gắn chip tham chiếu ở form báo giá mà không ghi đè nội dung người dùng nhập).
+- Biểu mẫu yêu cầu báo giá hỗ trợ gửi trực tiếp qua Webhook / Formspree / Web3Forms (`VITE_LEAD_FORM_ENDPOINT`) kèm chế độ tạo bản tóm tắt Brief gửi 1 chạm qua Zalo (`https://zalo.me/0963253930`) hoặc Email khi chạy tĩnh.
+- Nút **Chat Zalo nhanh** nổi góc phải dưới ở chế độ Freelance và liên kết Zalo/SĐT/Email bấm trực tiếp tại Footer.
+- Bộ logo thương hiệu thật cho MSB, Nestlé MILO, TechcomLife, DocNhanh, CLB Cùng AI và Unikon; tách thành 12 thẻ dự án thực chiến riêng biệt.
+- Thẻ SEO Open Graph / Twitter Card / Canonical (`https://cvquang.vercel.app/`) và mẫu cấu hình `.env.example`.
+
+### Thay đổi
+- Tách nhỏ `HeroBento`, `ProjectsShowcase`, `ContactSection` thành các component đơn nhiệm (`HeroQuickCard`, `HeroProofBar`, `ProjectCard`, `DirectContactCard`, `QuoteRequestForm`, `QuoteFreelanceFields`, `BriefStatusBanner`).
+- Đồng bộ header cache trong `vercel.json` (`/logos/*` cache 1 ngày, `/version.json` không cache) khớp với `firebase.json`.
+
 ## [1.2.0] - 2026-10-25
 
 ### Thêm

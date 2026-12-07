@@ -1,20 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { flushSync } from 'react-dom';
-import {
-  Layers,
-  Award,
-  Cpu,
-  CheckCircle,
-  Sparkles,
-  Calendar,
-  ArrowRight,
-  ChevronDown,
-} from 'lucide-react';
-import { BentoCard } from '../ui/BentoCard';
 import { SectionHeader } from '../ui/SectionHeader';
-import { BrandLogoBadge } from '../ui/ProjectBrandLogo';
+import { ProjectCard } from './ProjectCard';
 import { PROJECTS_DATA } from '../../utils/portfolio-data';
+import { SERVICE_PACKAGES } from '../../utils/freelance-data';
 import { usePortfolio } from '../../context/PortfolioContext';
+import { ProjectItem } from '../../types/portfolio';
 
 type ProjectFilter = 'all' | 'ai-product' | 'interactive-event' | 'analytics-miniapp' | 'it-infrastructure';
 
@@ -26,9 +17,23 @@ const filterButtons: { id: ProjectFilter; label: string }[] = [
   { id: 'it-infrastructure', label: 'Hạ tầng Mạng & Thiết bị' },
 ];
 
-// Khu vực trưng bày các dự án thực chiến kèm Logo Thương hiệu & Sơ đồ Kiến trúc (Case Study Cards)
+// Ánh xạ nhóm dự án sang gói dịch vụ tương ứng khi khách bấm "Đặt dự án tương tự"
+function resolveServiceForProject(project: ProjectItem) {
+  if (project.category === 'it-infrastructure') {
+    return SERVICE_PACKAGES[3];
+  }
+  if (project.id === 'cung-ai-sme-ecosystem') {
+    return SERVICE_PACKAGES[0];
+  }
+  if (project.id === 'docnhanh-ai-cms' || project.id === 'historical-ai-ambassador') {
+    return SERVICE_PACKAGES[2];
+  }
+  return SERVICE_PACKAGES[1];
+}
+
+// Khu vực trưng bày các dự án thực chiến kèm Logo Thương hiệu & Sơ đồ Kiến trúc
 export const ProjectsShowcase: React.FC = () => {
-  const { roleMode, setRoleMode } = usePortfolio();
+  const { viewMode, roleMode, setRoleMode, requestQuote } = usePortfolio();
   const [selectedCategory, setSelectedCategory] = useState<ProjectFilter>('all');
   const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
 
@@ -53,11 +58,21 @@ export const ProjectsShowcase: React.FC = () => {
     setExpandedIds((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
+  const handleRequestSimilar = (project: ProjectItem) => {
+    const matchedPkg = resolveServiceForProject(project);
+    requestQuote({
+      serviceId: matchedPkg.id,
+      serviceName: matchedPkg.title,
+      referenceProject: `${project.title} (${project.clientOrEvent})`,
+      budgetRange: matchedPkg.suggestedBudget,
+    });
+  };
+
   const filteredProjects = PROJECTS_DATA.filter((project) => {
     if (selectedCategory !== 'all' && project.category !== selectedCategory) {
       return false;
     }
-    if (roleMode !== 'all') {
+    if (viewMode === 'cv' && roleMode !== 'all') {
       return project.roleTag === roleMode || project.roleTag === 'all';
     }
     return true;
@@ -68,13 +83,17 @@ export const ProjectsShowcase: React.FC = () => {
       <SectionHeader
         badgeText="Case Studies & Logo Dự Án Thực Chiến"
         title="Dự Án"
-        highlightText="Tiêu Biểu"
-        subtitle="Các dự án thực tế cho tập đoàn quốc tế và sự kiện quốc gia, kèm sơ đồ kiến trúc và số liệu đo được."
-        badgeVariant="indigo"
+        highlightText="Đã Triển Khai"
+        subtitle={
+          viewMode === 'freelance'
+            ? 'Năng lực được kiểm chứng qua các chiến dịch quy mô lớn cho tập đoàn quốc tế, ngân hàng và sự kiện quốc gia — bạn có thể đặt giải pháp tương tự.'
+            : 'Các dự án thực tế cho tập đoàn quốc tế và sự kiện quốc gia, kèm sơ đồ kiến trúc và số liệu đo được.'
+        }
+        badgeVariant="cyan"
       />
 
       {/* Thanh bộ lọc danh mục dự án */}
-      <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 mb-5 sm:mb-8">
+      <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 mb-5 sm:mb-8 print:hidden">
         {filterButtons.map((btn) => {
           const isActive = selectedCategory === btn.id;
           return (
@@ -111,171 +130,17 @@ export const ProjectsShowcase: React.FC = () => {
         </div>
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
-          {filteredProjects.map((project, index) => {
-            const isExpanded = Boolean(expandedIds[project.id]);
-            const detailsId = `project-details-${project.id}`;
-            return (
-              <BentoCard
-                key={project.id}
-                id={`project-${project.id}`}
-                className="flex flex-col justify-between overflow-hidden"
-              >
-                <div>
-                  {/* Visual Header Banner với Logo Thương hiệu & Sơ đồ Kiến trúc 3 bước */}
-                  <div
-                    className={`p-4 sm:p-6 bg-gradient-to-r ${project.accentGradient} text-white relative overflow-hidden`}
-                  >
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      {/* Logo thương hiệu của dự án */}
-                      <BrandLogoBadge brandKey={project.brandLogo} size="sm" />
-
-                      <div className="flex items-center gap-1.5">
-                        <span className="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-black/25 backdrop-blur-md border border-white/20">
-                          {project.badgeText}
-                        </span>
-                        <span className="px-2 py-0.5 rounded-xl text-xs font-mono font-bold bg-white/15 backdrop-blur-md">
-                          #{index + 1}
-                        </span>
-                      </div>
-                    </div>
-
-                    {/* Sơ đồ luồng kiến trúc trực quan (Architecture Pipeline) */}
-                    <div className="mt-3 pt-2.5 border-t border-white/20">
-                      <div className="text-[10px] font-mono uppercase tracking-wider text-white/80 mb-1.5">
-                        System Architecture Flow:
-                      </div>
-                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-1.5 sm:gap-2">
-                        {project.architectureFlow.map((step, stepIdx) => (
-                          <div
-                            key={step}
-                            className="flex items-center justify-between gap-1.5 px-2.5 py-1.5 rounded-xl bg-black/25 backdrop-blur-xs border border-white/15 text-xs font-mono font-semibold"
-                          >
-                            <span className="break-words leading-snug">{step}</span>
-                            {stepIdx < 2 && (
-                              <ArrowRight className="w-3.5 h-3.5 text-amber-300 shrink-0 hidden sm:inline" />
-                            )}
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Nội dung chi tiết dự án */}
-                  <div className="p-4 sm:p-6 pb-3">
-                    <div className="flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400 mb-1.5">
-                      <span className="font-bold text-indigo-600 dark:text-indigo-400">
-                        {project.clientOrEvent}
-                      </span>
-                      <span className="inline-flex items-center gap-1 font-mono">
-                        <Calendar className="w-3.5 h-3.5" />
-                        {project.period}
-                      </span>
-                    </div>
-
-                    <h3 className="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white leading-snug">
-                      {project.title}
-                    </h3>
-                    <p
-                      className={`mt-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed ${
-                        isExpanded ? '' : 'line-clamp-2 sm:line-clamp-none print:line-clamp-none'
-                      }`}
-                    >
-                      {project.summary}
-                    </p>
-
-                    {/* Chỉ số nổi bật của dự án */}
-                    <div className="mt-3 grid grid-cols-3 gap-1.5 sm:gap-2">
-                      {project.metrics.map((metric) => (
-                        <div
-                          key={metric}
-                          className="px-2 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-800 text-center"
-                        >
-                          <span className="text-[11px] sm:text-xs font-extrabold text-indigo-700 dark:text-indigo-300 font-mono">
-                            {metric}
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-
-                    {/* Nút mở rộng / thu gọn chi tiết */}
-                    <div className="mt-3">
-                      <button
-                        type="button"
-                        aria-expanded={isExpanded}
-                        aria-controls={detailsId}
-                        onClick={() => toggleProjectDetails(project.id)}
-                        className="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 transition-colors cursor-pointer"
-                      >
-                        <span>{isExpanded ? 'Thu gọn' : 'Xem chi tiết'}</span>
-                        <ChevronDown
-                          className={`w-4 h-4 transition-transform ${
-                            isExpanded ? 'rotate-180' : ''
-                          }`}
-                        />
-                      </button>
-                    </div>
-
-                    {/* Khối Giải pháp kỹ thuật & Thành tựu (ẩn khi thu gọn, luôn hiện khi in PDF) */}
-                    <div
-                      id={detailsId}
-                      className={isExpanded ? 'block' : 'hidden print:block'}
-                    >
-                      {/* Đóng góp kỹ thuật */}
-                      <div className="mt-4">
-                        <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5 mb-2">
-                          <Cpu className="w-3.5 h-3.5 text-indigo-500" />
-                          Giải pháp & Đóng góp kỹ thuật:
-                        </h4>
-                        <ul className="space-y-1.5">
-                          {project.technicalContributions.map((item) => (
-                            <li
-                              key={item}
-                              className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 flex items-start gap-2 leading-relaxed"
-                            >
-                              <CheckCircle className="w-4 h-4 text-cyan-500 shrink-0 mt-0.5" />
-                              <span>{item}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-
-                      {/* Thành tựu đạt được */}
-                      <div className="mt-3 p-3 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-900/50">
-                        <h4 className="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 flex items-center gap-1.5 mb-1">
-                          <Award className="w-3.5 h-3.5" />
-                          Thành tựu thực tế:
-                        </h4>
-                        <ul className="space-y-1">
-                          {project.achievements.map((ach) => (
-                            <li
-                              key={ach}
-                              className="text-xs sm:text-sm text-emerald-900 dark:text-emerald-200 flex items-start gap-1.5"
-                            >
-                              <Sparkles className="w-3.5 h-3.5 text-emerald-500 shrink-0 mt-0.5" />
-                              <span>{ach}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Danh sách công nghệ sử dụng */}
-                <div className="px-4 sm:px-6 pb-3.5 pt-2.5 border-t border-slate-200/70 dark:border-slate-800 flex flex-wrap items-center gap-1">
-                  <Layers className="w-3.5 h-3.5 text-slate-400 mr-1" />
-                  {project.techStack.map((tech) => (
-                    <span
-                      key={tech}
-                      className="px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-mono font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </BentoCard>
-            );
-          })}
+          {filteredProjects.map((project, index) => (
+            <ProjectCard
+              key={project.id}
+              project={project}
+              index={index}
+              isExpanded={Boolean(expandedIds[project.id])}
+              viewMode={viewMode}
+              onToggleExpand={toggleProjectDetails}
+              onRequestSimilar={handleRequestSimilar}
+            />
+          ))}
         </div>
       )}
     </section>

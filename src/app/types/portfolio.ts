@@ -1,7 +1,51 @@
-// Định nghĩa các kiểu dữ liệu cho Portfolio của Phạm Phúc Quang
+// Định nghĩa các kiểu dữ liệu cho Portfolio & Dịch vụ Freelance của Phạm Phúc Quang
 import { BrandLogoKey } from '../components/ui/ProjectBrandLogo';
 
 export type RoleMode = 'all' | 'ai-engineer' | 'it-system';
+export type ViewMode = 'freelance' | 'cv';
+
+export interface ServiceInquiryPrefill {
+  serviceId?: string;
+  serviceName: string;
+  referenceProject?: string;
+  budgetRange?: string;
+}
+
+export interface FreelanceMetric {
+  label: string;
+  value: string;
+  description: string;
+  accentColor: string;
+}
+
+export interface ServicePackage {
+  id: string;
+  title: string;
+  tagline: string;
+  startingPrice: string;
+  priceNote: string;
+  timeline: string;
+  suggestedBudget: string;
+  targetAudience: string;
+  isPopular?: boolean;
+  accent: 'indigo' | 'cyan' | 'emerald' | 'amber';
+  iconName: 'Globe' | 'Sparkles' | 'Bot' | 'Server';
+  deliverables: string[];
+  referenceClients: string[];
+}
+
+export interface WorkflowStep {
+  stepNumber: string;
+  title: string;
+  duration: string;
+  description: string;
+}
+
+export interface FaqItem {
+  id: string;
+  question: string;
+  answer: string;
+}
 
 export interface PersonalInfo {
   fullName: string;
