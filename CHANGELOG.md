@@ -8,8 +8,16 @@ Mọi thay đổi đáng chú ý của portfolio Phạm Phúc Quang (`cv_quang`)
 ### Thêm
 - Khối **Trải Nghiệm OmniOps AI Studio** (`#demo`) với ảnh giao diện thực tế (`/previews/omniops-studio.png`), 4 điểm trải nghiệm công khai và liên kết dùng thử trực tiếp (`https://omniops-ai-studio.vercel.app/`).
 - Nút **Dùng Thử OmniOps AI** tại Hero, mục **Demo AI** trên Navbar và thẻ dự án #1 **OmniOps AI Studio** (nâng tổng lên 13 dự án kèm nút *Dùng thử trực tiếp* & *Đặt dự án tương tự*).
-- Ảnh chân dung cá nhân (`/avatar-quang.jpg`) tích hợp tại Hero, Navbar, khu Liên hệ, Footer cùng thẻ `og:image` / `twitter:image`.
-- Header cache 1 ngày trong `vercel.json` cho `/avatar-quang.jpg` và `/previews/*`.
+- Ảnh chân dung cá nhân (`/avatar-quang.jpg`) tích hợp tại Hero, Navbar, khu Liên hệ, Footer.
+- Ảnh chia sẻ mạng xã hội **OG Banner `1200×630`** (`/og-banner.png`) cùng thẻ `og:image` / `twitter:image` và dữ liệu có cấu trúc **SEO JSON-LD** (`Person`, `ProfessionalService`, `FAQPage`).
+- Header cache 1 ngày trong `vercel.json` cho `/avatar-quang.jpg`, `/og-banner.png` và `/previews/*`.
+
+### Thay đổi
+- Rút gọn mặc định hiển thị **6 dự án nổi bật** ở chế độ Freelance kèm nút mở rộng xem toàn bộ 13 dự án (tự mở khóa khi bấm logo đối tác, lọc danh mục, chuyển sang chế độ CV hoặc in PDF).
+- Cập nhật logo chính thức sắc nét cho **AI for Good 2026** (`/logos/ai-for-good.png`) và **Ensure Gold** (`/logos/ensure-gold.jpg`).
+
+### Sửa lỗi
+- Sửa trạng thái highlight active trên Navbar khi cuộn ngược về đầu trang `#hero` ở chế độ Freelance.
 
 ## [1.3.0] - 2026-12-07
 
