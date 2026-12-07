@@ -1,12 +1,14 @@
-# Portfolio Cá Nhân — Phạm Phúc Quang
+# Website Dịch Vụ Freelance & Portfolio — Phạm Phúc Quang
 
-Trang Landing Page / Portfolio giới thiệu hồ sơ năng lực của **Phạm Phúc Quang** (*AI-Driven Software Engineer / Creative Technologist* & *IT Helpdesk & System Support Specialist*).
+Trang Landing Page kết hợp **Bán dịch vụ Freelance (Website, Giải pháp AI Sự kiện, Chatbot RAG, Hạ tầng IT)** và **Hồ sơ năng lực CV** của **Phạm Phúc Quang** (*AI-Driven Software Engineer / Creative Technologist* & *IT Helpdesk & System Support Specialist*).
 
-## 1. Công Nghệ Sử Dụng
-- **React 19 + TypeScript + Vite**
-- **Tailwind CSS v4** (Phong cách Energetic Bento Grid, hỗ trợ Dark / Light mode)
+## 1. Công Nghệ & Tính Năng Chính
+- **React 19 + TypeScript + Vite 6 + Tailwind CSS v4** (Energetic Bento Grid, Dark / Light mode)
 - **Lucide React Icons**
-- **Dual-Role Mode Switcher**: Cho phép nhà tuyển dụng chuyển đổi linh hoạt giữa góc nhìn **Toàn diện**, **AI Engineer & Creative Tech** và **IT Helpdesk & System Support**.
+- **Song song 2 chế độ xem (`Thuê Freelance` mặc định & `Hồ sơ CV`)**:
+  - **Chế độ Freelance**: Hero giá trị bán hàng, 4 gói dịch vụ có khoảng giá khởi điểm, 12 dự án thực chiến kèm nút *"Đặt dự án tương tự"*, quy trình 4 bước, FAQ giải đáp băn khoăn, nút Zalo chốt nhanh & biểu mẫu yêu cầu báo giá.
+  - **Chế độ CV**: Bộ lọc vai trò (Tất cả / AI Engineer / IT Support), 6 nhóm kỹ năng, 12 dự án, lịch sử công tác, học vấn & hỗ trợ in/lưu CV PDF chuẩn sáng.
+- **Nhận Lead linh hoạt**: Hỗ trợ gửi trực tiếp tới Webhook / Formspree / Web3Forms qua biến môi trường `VITE_LEAD_FORM_ENDPOINT` (xem `.env.example`), và tự động tạo bản Brief gửi 1 chạm qua Zalo / Email khi chạy ở chế độ tĩnh thuần.
 
 ## 2. Chạy Dự Án Tại Máy (Local)
 ```bash
@@ -15,19 +17,19 @@ npm install
 npm run dev
 ```
 
-## 3. Hướng Dẫn Deploy Lên Vercel (Khuyên dùng - Nhanh nhất)
-Dự án đã có sẵn file cấu hình `vercel.json`.
-- **Cách 1 (Qua CLI)**:
-  ```bash
-  npx vercel
-  ```
-- **Cách 2 (Qua GitHub)**: Đẩy thư mục `E:\cv_quang` lên GitHub, vào [vercel.com](https://vercel.com) chọn **Add New Project** -> Import repository -> bấm **Deploy**.
-
-## 4. Hướng Dẫn Deploy Lên Firebase Hosting
-Dự án đã có sẵn file cấu hình `firebase.json` trỏ tới thư mục `dist`.
-```bash
-npm run build
-npx firebase-tools login
-npx firebase-tools init hosting
-npx firebase-tools deploy --only hosting
+## 3. Kích Hoạt Gửi Form Báo Giá Tự Động (Tùy Chọn)
+Sao chép `.env.example` thành `.env.local` (hoặc cấu hình trên Vercel Environment Variables):
+```env
+VITE_LEAD_FORM_ENDPOINT=https://formspree.io/f/<form-id>
+# Hoặc Web3Forms:
+# VITE_LEAD_FORM_ENDPOINT=https://api.web3forms.com/submit
+# VITE_LEAD_FORM_ACCESS_KEY=<access-key>
 ```
+
+## 4. Build & Deploy
+- **Build kiểm tra production**:
+  ```bash
+  npm run build
+  ```
+- **Deploy Vercel**: Đã có sẵn cấu hình `vercel.json` (SPA rewrites, security headers, cache headers).
+- **Deploy Firebase Hosting**: Đã có sẵn cấu hình `firebase.json` trỏ tới thư mục `dist`.
