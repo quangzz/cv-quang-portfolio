@@ -13,6 +13,7 @@ Mọi thay đổi đáng chú ý của portfolio Phạm Phúc Quang (`cv_quang`)
 - Biểu mẫu yêu cầu báo giá hỗ trợ gửi trực tiếp qua Webhook / Formspree / Web3Forms (`VITE_LEAD_FORM_ENDPOINT`) kèm chế độ tạo bản tóm tắt Brief gửi 1 chạm qua Zalo (`https://zalo.me/0963253930`) hoặc Email khi chạy tĩnh.
 - Nút **Chat Zalo nhanh** nổi góc phải dưới ở chế độ Freelance và liên kết Zalo/SĐT/Email bấm trực tiếp tại Footer.
 - Bộ logo thương hiệu thật cho MSB, Nestlé MILO, TechcomLife, DocNhanh, CLB Cùng AI và Unikon; tách thành 12 thẻ dự án thực chiến riêng biệt.
+- Ảnh chân dung cá nhân (`/avatar-quang.jpg`) tích hợp tại Hero, Navbar, khu Liên hệ, Footer cùng thẻ `og:image` / `twitter:image`.
 - Thẻ SEO Open Graph / Twitter Card / Canonical (`https://cvquang.vercel.app/`) và mẫu cấu hình `.env.example`.
 
 ### Thay đổi
