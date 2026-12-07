@@ -14,7 +14,8 @@ export type BrandLogoKey =
   | 'nestle-milo'
   | 'techcomlife'
   | 'docnhanh'
-  | 'cung-ai';
+  | 'cung-ai'
+  | 'omniops';
 
 interface BrandLogoProps {
   brandKey: BrandLogoKey;
@@ -123,6 +124,12 @@ const BRAND_META_MAP: Record<BrandLogoKey, BrandMeta> = {
     subLabel: 'Unikon • AI SME',
     imgClassName: 'h-7 sm:h-8 w-7 sm:w-8 object-contain',
   },
+  omniops: {
+    logoSrc: '/logos/omniops.svg',
+    name: 'OmniOps AI Studio',
+    subLabel: 'Live Multi-Agent Demo',
+    imgClassName: 'h-7 sm:h-8 w-7 sm:w-8 object-contain',
+  },
 };
 
 const sizeContainerClasses = {
@@ -146,7 +153,8 @@ export const BrandLogoBadge: React.FC<BrandLogoProps> = ({
     brandKey === 'urah-network' ||
     brandKey === 'urah-trian-infra' ||
     brandKey === 'docnhanh' ||
-    brandKey === 'cung-ai';
+    brandKey === 'cung-ai' ||
+    brandKey === 'omniops';
 
   return (
     <div

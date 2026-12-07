@@ -8,6 +8,7 @@ import { FREELANCE_METRICS } from '../../utils/freelance-data';
 import { usePortfolio } from '../../context/PortfolioContext';
 
 const featuredBrands: { key: BrandLogoKey; targetId: string; cvOnlyTarget?: boolean }[] = [
+  { key: 'omniops', targetId: '#project-omniops-ai-studio' },
   { key: 'ge-vernova', targetId: '#project-ge-vernova-multiscreen' },
   { key: 'ensure-gold', targetId: '#project-ensure-gold-zalo-miniapp' },
   { key: 'msb', targetId: '#project-msb-heritage-music' },

@@ -47,8 +47,24 @@ export interface FaqItem {
   answer: string;
 }
 
+export interface FeaturedDemoProduct {
+  id: string;
+  name: string;
+  subtitle: string;
+  badgeText: string;
+  demoUrl: string;
+  previewImage: string;
+  summary: string;
+  highlights: {
+    title: string;
+    detail: string;
+  }[];
+  techStack: string[];
+}
+
 export interface PersonalInfo {
   fullName: string;
+  avatarUrl: string;
   englishRoleBadge: string;
   primaryTitle: string;
   secondaryTitle: string;
@@ -101,6 +117,7 @@ export interface ProjectItem {
   techStack: string[];
   accentGradient: string;
   badgeText: string;
+  demoUrl?: string;
 }
 
 export interface ExperienceItem {
