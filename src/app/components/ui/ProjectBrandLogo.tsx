@@ -42,12 +42,12 @@ const BRAND_META_MAP: Record<BrandLogoKey, BrandMeta> = {
     imgClassName: 'h-5 sm:h-6 w-auto object-contain',
   },
   'ensure-gold': {
-    logoSrc: '/logos/ensure-gold.svg',
+    logoSrc: '/logos/ensure-gold.jpg',
     secondaryLogoSrc: '/logos/abbott.svg',
     secondaryLogoAlt: 'Abbott',
     name: 'Ensure Gold',
     subLabel: 'Abbott Vietnam',
-    imgClassName: 'h-4 sm:h-5 w-auto object-contain',
+    imgClassName: 'h-7 sm:h-8 w-auto rounded-md object-contain',
   },
   'ai-for-good': {
     logoSrc: '/logos/ai-for-good.png',
