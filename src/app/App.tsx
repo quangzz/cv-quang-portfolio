@@ -1,7 +1,7 @@
 import React, { lazy, Suspense } from 'react';
 import { PortfolioProvider, usePortfolio } from './context/PortfolioContext';
 import { ErrorBoundary } from './components/ui/ErrorBoundary';
-import { FloatingZaloButton } from './components/ui/FloatingZaloButton';
+import { FloatingActionDock } from './components/ui/FloatingActionDock';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
 import { HeroBento } from './components/features/HeroBento';
@@ -69,7 +69,7 @@ const PortfolioLayout: React.FC = () => {
         <ContactSection />
       </main>
       <Footer />
-      {viewMode === 'freelance' && <FloatingZaloButton />}
+      <FloatingActionDock />
     </div>
   );
 };
