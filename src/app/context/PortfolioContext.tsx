@@ -22,6 +22,9 @@ interface PortfolioContextValue {
   setInquiryPrefill: (prefill: ServiceInquiryPrefill | null) => void;
   requestQuote: (prefill: ServiceInquiryPrefill) => void;
   printCvPdf: () => Promise<void>;
+  isAssistantOpen: boolean;
+  openAssistant: () => void;
+  closeAssistant: () => void;
 }
 
 const PortfolioContext = createContext<PortfolioContextValue | undefined>(undefined);
@@ -66,7 +69,11 @@ export const PortfolioProvider: React.FC<{ children: React.ReactNode }> = ({ chi
 
   const [roleMode, setRoleMode] = useState<RoleMode>('all');
   const [inquiryPrefill, setInquiryPrefill] = useState<ServiceInquiryPrefill | null>(null);
+  const [isAssistantOpen, setIsAssistantOpen] = useState(false);
   const restoreViewAfterPrintRef = useRef<ViewMode | null>(null);
+
+  const openAssistant = useCallback(() => setIsAssistantOpen(true), []);
+  const closeAssistant = useCallback(() => setIsAssistantOpen(false), []);
 
   // Auto-wipe các khóa token nhạy cảm cũ trong localStorage theo chuẩn CWE-522 (frontend-security-audit)
   useEffect(() => {
@@ -165,6 +172,9 @@ export const PortfolioProvider: React.FC<{ children: React.ReactNode }> = ({ chi
       setInquiryPrefill,
       requestQuote,
       printCvPdf,
+      isAssistantOpen,
+      openAssistant,
+      closeAssistant,
     }),
     [
       theme,
@@ -175,6 +185,9 @@ export const PortfolioProvider: React.FC<{ children: React.ReactNode }> = ({ chi
       inquiryPrefill,
       requestQuote,
       printCvPdf,
+      isAssistantOpen,
+      openAssistant,
+      closeAssistant,
     ]
   );
 

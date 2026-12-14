@@ -3,6 +3,14 @@
 Mọi thay đổi đáng chú ý của portfolio Phạm Phúc Quang (`cv_quang`) được ghi tại đây.
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/), phiên bản theo [Semantic Versioning](https://semver.org/lang/vi/).
 
+## [1.4.0] - 2026-12-14 (Nháp chờ Tech Lead duyệt)
+
+### Thêm
+- Tích hợp **Trợ lý AI Tư vấn & Báo giá Freelance** sử dụng thư viện mã nguồn mở **`@assistant-ui/react`** (`assistant-ui/assistant-ui`, MIT) nạp lười (`lazy-load`) để không làm nặng tải ban đầu.
+- Chế độ **Hybrid** linh hoạt: tự động hoạt động 0đ bằng kho tri thức nội bộ (4 gói dịch vụ, 13 dự án, OmniOps AI Studio, quy trình, FAQ) với hiệu ứng streaming mượt, đồng thời sẵn sàng gọi LLM thật qua Vercel Serverless Function `/api/chat` khi cấu hình `GEMINI_API_KEY` hoặc `OPENAI_API_KEY` phía server (chuẩn bảo mật CWE-200).
+- Nút nổi hợp nhất `FloatingActionDock` (**Hỏi Trợ lý AI** + **Chat Zalo Ngay**), 4 câu hỏi gợi ý 1-Click, đóng bằng phím `Escape`, nút **Nhận báo giá ngay** tự điền gói dịch vụ đang hỏi vào `#contact`.
+- Route loại trừ `/api/*` trong `vercel.json` và hướng dẫn biến môi trường server-only trong `.env.example`.
+
 ## [1.3.2] - 2026-12-14 (Nháp chờ Tech Lead duyệt)
 
 ### Hiệu năng

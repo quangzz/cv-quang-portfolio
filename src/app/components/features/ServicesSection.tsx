@@ -34,7 +34,7 @@ const iconBgClasses: Record<ServicePackage['accent'], string> = {
 
 // Khu vực trưng bày 4 gói dịch vụ Freelance kèm khoảng giá khởi điểm và CTA nhận báo giá
 export const ServicesSection: React.FC = () => {
-  const { requestQuote } = usePortfolio();
+  const { requestQuote, openAssistant } = usePortfolio();
 
   return (
     <section id="services" className="py-12 md:py-20">
@@ -180,6 +180,14 @@ export const ServicesSection: React.FC = () => {
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+            <button
+              type="button"
+              onClick={openAssistant}
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white text-xs sm:text-sm font-bold transition-colors cursor-pointer"
+            >
+              <Bot className="w-4 h-4" />
+              <span>Hỏi Trợ lý AI ngay</span>
+            </button>
             <a
               href={FREELANCE_CONTACT.zaloUrl}
               target="_blank"
