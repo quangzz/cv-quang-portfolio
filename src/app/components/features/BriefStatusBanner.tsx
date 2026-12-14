@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React from 'react';
 import {
   CheckCircle2,
   AlertCircle,
@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { PERSONAL_INFO } from '../../utils/portfolio-data';
 import { FREELANCE_CONTACT } from '../../utils/freelance-data';
+import { useClipboard } from '../../hooks/useClipboard';
 
 interface BriefStatusBannerProps {
   validationError: string;
@@ -26,34 +27,7 @@ export const BriefStatusBanner: React.FC<BriefStatusBannerProps> = ({
   preparedBrief,
   preparedMailto,
 }) => {
-  const [copiedBrief, setCopiedBrief] = useState(false);
-  const [copyBriefError, setCopyBriefError] = useState(false);
-  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  useEffect(() => {
-    return () => {
-      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
-    };
-  }, []);
-
-  const handleCopyBrief = async () => {
-    if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
-    try {
-      if (!navigator.clipboard?.writeText) {
-        throw new Error('Clipboard API unavailable');
-      }
-      await navigator.clipboard.writeText(preparedBrief);
-      setCopyBriefError(false);
-      setCopiedBrief(true);
-    } catch {
-      setCopiedBrief(false);
-      setCopyBriefError(true);
-    }
-    copyTimerRef.current = setTimeout(() => {
-      setCopiedBrief(false);
-      setCopyBriefError(false);
-    }, 2500);
-  };
+  const { copiedKey, copyErrorKey, copyText } = useClipboard<'brief'>(2500);
 
   return (
     <>
@@ -113,14 +87,14 @@ export const BriefStatusBanner: React.FC<BriefStatusBannerProps> = ({
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
-              onClick={handleCopyBrief}
+              onClick={() => copyText(preparedBrief, 'brief')}
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition-colors cursor-pointer"
             >
-              {copiedBrief ? (
+              {copiedKey === 'brief' ? (
                 <>
                   <Check className="w-3.5 h-3.5" /> Đã sao chép Brief
                 </>
-              ) : copyBriefError ? (
+              ) : copyErrorKey === 'brief' ? (
                 <>
                   <AlertCircle className="w-3.5 h-3.5" /> Không sao chép được
                 </>

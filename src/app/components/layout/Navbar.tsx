@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   Sun,
   Moon,
@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { usePortfolio } from '../../context/PortfolioContext';
 import { PERSONAL_INFO } from '../../utils/portfolio-data';
+import { preloadCvSections } from '../../utils/cv-sections-loader';
 import { ViewMode } from '../../types/portfolio';
 
 const freelanceNavLinks = [
@@ -37,6 +38,7 @@ const viewModeOptions: { id: ViewMode; label: string; shortLabel: string }[] = [
 export const Navbar: React.FC = () => {
   const { theme, toggleTheme, viewMode, setViewMode, printCvPdf } = usePortfolio();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const mobileToggleRef = useRef<HTMLButtonElement | null>(null);
   const navLinks = viewMode === 'freelance' ? freelanceNavLinks : cvNavLinks;
   const [activeId, setActiveId] = useState<string>('hero');
 
@@ -69,6 +71,21 @@ export const Navbar: React.FC = () => {
     };
   }, [navLinks]);
 
+  // Đóng menu di động bằng phím Escape và trả focus về nút mở menu theo chuẩn A11y
+  useEffect(() => {
+    if (!isMobileMenuOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsMobileMenuOpen(false);
+        mobileToggleRef.current?.focus();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isMobileMenuOpen]);
+
   const handleSelectViewMode = (mode: ViewMode) => {
     setViewMode(mode);
     setIsMobileMenuOpen(false);
@@ -89,6 +106,10 @@ export const Navbar: React.FC = () => {
               <img
                 src={PERSONAL_INFO.avatarUrl}
                 alt=""
+                width={36}
+                height={36}
+                fetchPriority="high"
+                decoding="async"
                 className="w-full h-full rounded-[10px] object-cover object-[50%_20%]"
               />
             </div>
@@ -107,7 +128,7 @@ export const Navbar: React.FC = () => {
                   key={item.href}
                   href={item.href}
                   aria-current={isActive ? 'location' : undefined}
-                  className={`px-3.5 py-1.5 rounded-xl text-sm font-semibold hover:bg-slate-100/80 dark:hover:bg-slate-900 transition-colors ${
+                  className={`px-3.5 py-1.5 rounded-xl text-sm font-semibold hover:bg-slate-100/80 dark:hover:bg-slate-900 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${
                     isActive
                       ? 'text-indigo-600 dark:text-indigo-400'
                       : 'text-slate-600 hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-400'
@@ -133,8 +154,10 @@ export const Navbar: React.FC = () => {
                     key={option.id}
                     type="button"
                     aria-pressed={isActive}
+                    onMouseEnter={option.id === 'cv' ? () => void preloadCvSections() : undefined}
+                    onFocus={option.id === 'cv' ? () => void preloadCvSections() : undefined}
                     onClick={() => handleSelectViewMode(option.id)}
-                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${
                       isActive
                         ? 'bg-indigo-600 text-white shadow-xs'
                         : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
@@ -154,10 +177,11 @@ export const Navbar: React.FC = () => {
             {/* Nút In / Lưu hồ sơ CV PDF */}
             <button
               type="button"
-              onClick={printCvPdf}
+              onMouseEnter={() => void preloadCvSections()}
+              onClick={() => void printCvPdf()}
               title="In hoặc Lưu hồ sơ CV PDF"
               aria-label="Lưu hồ sơ CV PDF"
-              className="hidden sm:inline-flex p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors cursor-pointer"
+              className="hidden sm:inline-flex p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
             >
               <Printer className="w-4 h-4" />
             </button>
@@ -167,7 +191,7 @@ export const Navbar: React.FC = () => {
               type="button"
               onClick={toggleTheme}
               aria-label={theme === 'light' ? 'Chế độ tối' : 'Chế độ sáng'}
-              className="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors cursor-pointer"
+              className="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
             >
               {theme === 'light' ? (
                 <Moon className="w-4 h-4" />
@@ -178,12 +202,13 @@ export const Navbar: React.FC = () => {
 
             {/* Nút Menu trên Mobile / Tablet */}
             <button
+              ref={mobileToggleRef}
               type="button"
               onClick={() => setIsMobileMenuOpen((prev) => !prev)}
               aria-label={isMobileMenuOpen ? 'Đóng menu' : 'Mở menu'}
               aria-expanded={isMobileMenuOpen}
               aria-controls="mobile-nav"
-              className="lg:hidden p-2 rounded-xl bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-200 cursor-pointer"
+              className="lg:hidden p-2 rounded-xl bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
             >
               {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -253,7 +278,7 @@ export const Navbar: React.FC = () => {
             type="button"
             onClick={() => {
               setIsMobileMenuOpen(false);
-              printCvPdf();
+              void printCvPdf();
             }}
             className="w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-200 cursor-pointer"
           >

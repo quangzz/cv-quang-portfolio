@@ -25,7 +25,10 @@ export const Footer: React.FC = () => {
               <img
                 src={PERSONAL_INFO.avatarUrl}
                 alt=""
+                width={32}
+                height={32}
                 loading="lazy"
+                decoding="async"
                 className="w-8 h-8 rounded-xl object-cover object-[50%_20%] ring-1 ring-indigo-500/30 shrink-0"
               />
               <span>{PERSONAL_INFO.fullName}</span>

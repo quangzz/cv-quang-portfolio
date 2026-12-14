@@ -9,6 +9,7 @@ import React, {
 } from 'react';
 import { flushSync } from 'react-dom';
 import { RoleMode, ServiceInquiryPrefill, ViewMode } from '../types/portfolio';
+import { preloadCvSections } from '../utils/cv-sections-loader';
 
 interface PortfolioContextValue {
   theme: 'light' | 'dark';
@@ -20,8 +21,10 @@ interface PortfolioContextValue {
   inquiryPrefill: ServiceInquiryPrefill | null;
   setInquiryPrefill: (prefill: ServiceInquiryPrefill | null) => void;
   requestQuote: (prefill: ServiceInquiryPrefill) => void;
-  printCvPdf: () => void;
-  isMounted: boolean;
+  printCvPdf: () => Promise<void>;
+  isAssistantOpen: boolean;
+  openAssistant: () => void;
+  closeAssistant: () => void;
 }
 
 const PortfolioContext = createContext<PortfolioContextValue | undefined>(undefined);
@@ -44,7 +47,6 @@ function safeSet(key: string, value: string): void {
 
 // Provider quản lý giao diện Sáng/Tối, chế độ Freelance/CV và ngữ cảnh yêu cầu báo giá
 export const PortfolioProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [isMounted, setIsMounted] = useState(false);
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
     if (typeof window !== 'undefined') {
       const savedTheme = safeGet('quang_portfolio_theme');
@@ -67,11 +69,14 @@ export const PortfolioProvider: React.FC<{ children: React.ReactNode }> = ({ chi
 
   const [roleMode, setRoleMode] = useState<RoleMode>('all');
   const [inquiryPrefill, setInquiryPrefill] = useState<ServiceInquiryPrefill | null>(null);
+  const [isAssistantOpen, setIsAssistantOpen] = useState(false);
   const restoreViewAfterPrintRef = useRef<ViewMode | null>(null);
+
+  const openAssistant = useCallback(() => setIsAssistantOpen(true), []);
+  const closeAssistant = useCallback(() => setIsAssistantOpen(false), []);
 
   // Auto-wipe các khóa token nhạy cảm cũ trong localStorage theo chuẩn CWE-522 (frontend-security-audit)
   useEffect(() => {
-    setIsMounted(true);
     const sensitiveKeys = ['token', 'accessToken', 'jwt', 'auth'];
     sensitiveKeys.forEach((key) => {
       if (safeGet(key)) {
@@ -139,8 +144,13 @@ export const PortfolioProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     }
   }, []);
 
-  // In hoặc xuất hồ sơ CV dạng PDF đầy đủ kể cả khi đang ở chế độ Freelance
-  const printCvPdf = useCallback(() => {
+  // Tải trước các phân khu CV rồi chuyển chế độ và mở hộp thoại in PDF
+  const printCvPdf = useCallback(async () => {
+    try {
+      await preloadCvSections();
+    } catch (err) {
+      console.error('Không thể tải trước phân khu CV để in:', err);
+    }
     if (viewMode !== 'cv') {
       restoreViewAfterPrintRef.current = viewMode;
       flushSync(() => {
@@ -162,7 +172,9 @@ export const PortfolioProvider: React.FC<{ children: React.ReactNode }> = ({ chi
       setInquiryPrefill,
       requestQuote,
       printCvPdf,
-      isMounted,
+      isAssistantOpen,
+      openAssistant,
+      closeAssistant,
     }),
     [
       theme,
@@ -173,7 +185,9 @@ export const PortfolioProvider: React.FC<{ children: React.ReactNode }> = ({ chi
       inquiryPrefill,
       requestQuote,
       printCvPdf,
-      isMounted,
+      isAssistantOpen,
+      openAssistant,
+      closeAssistant,
     ]
   );
 

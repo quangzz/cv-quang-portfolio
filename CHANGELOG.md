@@ -3,7 +3,32 @@
 Mọi thay đổi đáng chú ý của portfolio Phạm Phúc Quang (`cv_quang`) được ghi tại đây.
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/), phiên bản theo [Semantic Versioning](https://semver.org/lang/vi/).
 
-## [1.3.1] - 2026-12-07 (Nháp chờ Tech Lead duyệt)
+## [1.4.0] - 2026-12-14 (Nháp chờ Tech Lead duyệt)
+
+### Thêm
+- Tích hợp **Trợ lý AI Tư vấn & Báo giá Freelance** sử dụng thư viện mã nguồn mở **`@assistant-ui/react`** (`assistant-ui/assistant-ui`, MIT) nạp lười (`lazy-load`) để không làm nặng tải ban đầu.
+- Chế độ **Hybrid** linh hoạt: tự động hoạt động 0đ bằng kho tri thức nội bộ (4 gói dịch vụ, 13 dự án, OmniOps AI Studio, quy trình, FAQ) với hiệu ứng streaming mượt, đồng thời sẵn sàng gọi LLM thật qua Vercel Serverless Function `/api/chat` khi cấu hình `GEMINI_API_KEY` hoặc `OPENAI_API_KEY` phía server (chuẩn bảo mật CWE-200).
+- Nút nổi hợp nhất `FloatingActionDock` (**Hỏi Trợ lý AI** + **Chat Zalo Ngay**), 4 câu hỏi gợi ý 1-Click, đóng bằng phím `Escape`, nút **Nhận báo giá ngay** tự điền gói dịch vụ đang hỏi vào `#contact`.
+- Route loại trừ `/api/*` trong `vercel.json` và hướng dẫn biến môi trường server-only trong `.env.example`.
+
+## [1.3.2] - 2026-12-14 (Nháp chờ Tech Lead duyệt)
+
+### Hiệu năng
+- Nén và chuyển các tài nguyên ảnh nặng sang WebP (`/previews/omniops-studio.webp`, `/logos/ai-for-good.webp`, `/logos/vietnam-emblem.webp`) và tối ưu `/logos/tlu-university.jpg` (giảm tổng ~375 KB); xóa 2 tệp SVG thừa (`ensure-gold.svg`, `nutifood-white.svg`).
+- Thêm `<link rel="preconnect">` cho Google Fonts, bổ sung `width`/`height`/`decoding="async"` cho ảnh và `fetchPriority="high"` cho ảnh đại diện Hero/Navbar.
+- Code-splitting (`React.lazy` + `Suspense`) cho 3 phân khu chỉ thuộc chế độ Hồ sơ CV (`SkillsGrid`, `ExperienceTimeline`, `EducationHardwareSection`) kèm cơ chế preload trước khi in PDF.
+
+### Thay đổi
+- Tách custom hook `useClipboard` (khử trùng lặp tại 3 component) và `useQuoteForm` (`useReducer`), đưa 100% component về dưới 300 dòng và giảm `QuoteFreelanceFields` xuống 5 props.
+- Bật `noUnusedLocals: true`, `noUnusedParameters: true` trong `tsconfig.json`; gỡ `isMounted` và các trường dữ liệu thừa; bỏ tiền tố `[DEBUG]` ở `ErrorBoundary`.
+- Ẩn toàn bộ thẻ `QuoteRequestForm` khi in PDF (`print:hidden`) và mở rộng thẻ liên hệ trực tiếp toàn chiều ngang khi in.
+
+### Trợ năng & Bảo mật
+- Hỗ trợ đóng menu di động bằng phím `Escape` (trả focus về nút mở menu) và bổ sung liên kết bỏ qua điều hướng (`Skip to main content`).
+- Bổ sung `focus:ring-2` cho ô nhập liệu/nút bấm và `motion-reduce:animate-none` cho hiệu ứng `animate-pulse` ở `Badge`.
+- Thêm header `Permissions-Policy: camera=(), microphone=(), geolocation=()` vào `vercel.json` & `firebase.json` và cảnh báo an ninh CWE-200 trong `.env.example`.
+
+## [1.3.1] - 2026-12-07
 
 ### Thêm
 - Khối **Trải Nghiệm OmniOps AI Studio** (`#demo`) với ảnh giao diện thực tế (`/previews/omniops-studio.png`), 4 điểm trải nghiệm công khai và liên kết dùng thử trực tiếp (`https://omniops-ai-studio.vercel.app/`).

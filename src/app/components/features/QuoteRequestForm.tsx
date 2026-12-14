@@ -1,145 +1,33 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { Send, X, Loader2, Sparkles } from 'lucide-react';
 import { BentoCard } from '../ui/BentoCard';
 import { BriefStatusBanner } from './BriefStatusBanner';
 import { QuoteFreelanceFields } from './QuoteFreelanceFields';
 import { PERSONAL_INFO } from '../../utils/portfolio-data';
-import {
-  BUDGET_OPTIONS,
-  SERVICE_PACKAGES,
-  TIMELINE_OPTIONS,
-} from '../../utils/freelance-data';
-import {
-  buildBriefText,
-  buildMailtoHref,
-  EMAIL_REGEX,
-  getConfiguredLeadEndpoint,
-  isValidPhone,
-  LeadFormPayload,
-  submitLeadToEndpoint,
-  validateLeadPayload,
-} from '../../utils/lead-submission';
-import { usePortfolio } from '../../context/PortfolioContext';
+import { CV_POSITIONS, useQuoteForm } from '../../hooks/useQuoteForm';
 
-const CUSTOM_SERVICE_OPTION = 'Tư vấn giải pháp tùy chỉnh / Hợp tác theo tháng';
-const CV_POSITIONS = [
-  'AI-Driven Software Engineer / Creative Technologist',
-  'Full-Stack Web & Interactive Developer',
-  'IT Helpdesk & System Support Specialist',
-  'Hợp tác Dự án Sự kiện Tương tác / AI',
-];
-const FREELANCE_SERVICE_OPTIONS = [
-  ...SERVICE_PACKAGES.map((pkg) => pkg.title),
-  CUSTOM_SERVICE_OPTION,
-];
 const INPUT_CLASS =
-  'w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500';
+  'w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/30 transition-shadow';
 const LABEL_CLASS =
   'block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5';
 
 // Biểu mẫu gửi yêu cầu báo giá dự án (hỗ trợ Webhook/Formspree thật và fallback Brief -> Zalo/Email)
 export const QuoteRequestForm: React.FC = () => {
-  const { viewMode, inquiryPrefill, setInquiryPrefill } = usePortfolio();
-  const hasWebhookEndpoint = Boolean(getConfiguredLeadEndpoint());
+  const {
+    viewMode,
+    inquiryPrefill,
+    setInquiryPrefill,
+    hasWebhookEndpoint,
+    state,
+    invalidFields,
+    setField,
+    handleSubmit,
+  } = useQuoteForm();
 
-  const [senderName, setSenderName] = useState('');
-  const [senderPhone, setSenderPhone] = useState('');
-  const [senderEmail, setSenderEmail] = useState('');
-  const [selectedService, setSelectedService] = useState(FREELANCE_SERVICE_OPTIONS[0]);
-  const [selectedPosition, setSelectedPosition] = useState(CV_POSITIONS[0]);
-  const [budgetRange, setBudgetRange] = useState(BUDGET_OPTIONS[1]);
-  const [timeline, setTimeline] = useState(TIMELINE_OPTIONS[1]);
-  const [message, setMessage] = useState('');
-
-  const [validationError, setValidationError] = useState('');
-  const [systemError, setSystemError] = useState('');
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitState, setSubmitState] = useState<'idle' | 'sent' | 'ready_to_send'>('idle');
-  const [preparedBrief, setPreparedBrief] = useState('');
-  const [preparedMailto, setPreparedMailto] = useState('');
-
-  // Đồng bộ lựa chọn dịch vụ & ngân sách khi người dùng bấm CTA; không ghi đè nội dung đã nhập
-  useEffect(() => {
-    if (!inquiryPrefill) return;
-    setSelectedService(
-      FREELANCE_SERVICE_OPTIONS.includes(inquiryPrefill.serviceName)
-        ? inquiryPrefill.serviceName
-        : CUSTOM_SERVICE_OPTION
-    );
-    if (inquiryPrefill.budgetRange && BUDGET_OPTIONS.includes(inquiryPrefill.budgetRange)) {
-      setBudgetRange(inquiryPrefill.budgetRange);
-    }
-    setSubmitState('idle');
-    setSystemError('');
-  }, [inquiryPrefill]);
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setValidationError('');
-    setSystemError('');
-    setSubmitState('idle');
-
-    const validationMsg = validateLeadPayload({
-      mode: viewMode,
-      senderName,
-      senderPhone,
-      senderEmail,
-      message,
-    });
-    if (validationMsg) {
-      setValidationError(validationMsg);
-      return;
-    }
-
-    const payload: LeadFormPayload = {
-      mode: viewMode,
-      senderName,
-      senderPhone,
-      senderEmail,
-      topic: viewMode === 'freelance' ? selectedService : selectedPosition,
-      budgetRange: viewMode === 'freelance' ? budgetRange : undefined,
-      timeline: viewMode === 'freelance' ? timeline : undefined,
-      referenceProject: inquiryPrefill?.referenceProject,
-      message,
-    };
-
-    setPreparedBrief(buildBriefText(payload));
-    setPreparedMailto(buildMailtoHref(payload));
-    setIsSubmitting(true);
-    const result = await submitLeadToEndpoint(payload);
-    setIsSubmitting(false);
-
-    if (result.status === 'sent') {
-      setSubmitState('sent');
-      setSenderName('');
-      setSenderPhone('');
-      setSenderEmail('');
-      setMessage('');
-      setInquiryPrefill(null);
-      return;
-    }
-
-    if (result.status !== 'not_configured') {
-      setSystemError(result.errorMessage);
-    }
-    setSubmitState('ready_to_send');
-  };
-
-  const hasValError = Boolean(validationError);
-  const isNameInvalid = hasValError && !senderName.trim();
-  const isPhoneInvalid =
-    viewMode === 'freelance' &&
-    hasValError &&
-    (!senderPhone.trim() || !isValidPhone(senderPhone.trim()));
-  const isEmailInvalid =
-    hasValError &&
-    (viewMode === 'cv'
-      ? !senderEmail.trim() || !EMAIL_REGEX.test(senderEmail.trim())
-      : Boolean(senderEmail.trim()) && !EMAIL_REGEX.test(senderEmail.trim()));
-  const isMessageInvalid = hasValError && !message.trim();
+  const { values } = state;
 
   return (
-    <BentoCard className="lg:col-span-7 p-6 sm:p-8">
+    <BentoCard className="lg:col-span-7 p-6 sm:p-8 print:hidden">
       <h3 className="text-xl font-extrabold text-slate-900 dark:text-white mb-1.5">
         {viewMode === 'freelance'
           ? 'Gửi Yêu Cầu Báo Giá Dự Án'
@@ -169,7 +57,7 @@ export const QuoteRequestForm: React.FC = () => {
             type="button"
             onClick={() => setInquiryPrefill(null)}
             aria-label="Xóa tham chiếu đã chọn"
-            className="p-1 rounded-lg text-indigo-600 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900 cursor-pointer shrink-0"
+            className="p-1 rounded-lg text-indigo-600 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900 cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
           >
             <X className="w-3.5 h-3.5" />
           </button>
@@ -178,53 +66,63 @@ export const QuoteRequestForm: React.FC = () => {
 
       <form onSubmit={handleSubmit} className="space-y-4" noValidate>
         <BriefStatusBanner
-          validationError={validationError}
-          systemError={systemError}
-          submitState={submitState}
-          preparedBrief={preparedBrief}
-          preparedMailto={preparedMailto}
+          validationError={state.validationError}
+          systemError={state.systemError}
+          submitState={state.submitState}
+          preparedBrief={state.preparedBrief}
+          preparedMailto={state.preparedMailto}
         />
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label htmlFor="senderName" className={LABEL_CLASS}>Họ tên / Công ty *</label>
+            <label htmlFor="senderName" className={LABEL_CLASS}>
+              Họ tên / Công ty *
+            </label>
             <input
               id="senderName"
               type="text"
-              value={senderName}
-              onChange={(e) => setSenderName(e.target.value)}
-              placeholder={viewMode === 'freelance' ? 'VD: Minh Anh - Agency ABC' : 'VD: Nguyễn Văn A - HR TechCorp'}
-              aria-invalid={isNameInvalid || undefined}
-              aria-describedby={isNameInvalid ? 'contact-form-error' : undefined}
+              value={values.senderName}
+              onChange={(e) => setField('senderName', e.target.value)}
+              placeholder={
+                viewMode === 'freelance'
+                  ? 'VD: Minh Anh - Agency ABC'
+                  : 'VD: Nguyễn Văn A - HR TechCorp'
+              }
+              aria-invalid={invalidFields.name || undefined}
+              aria-describedby={invalidFields.name ? 'contact-form-error' : undefined}
               className={INPUT_CLASS}
             />
           </div>
 
           {viewMode === 'freelance' ? (
             <div>
-              <label htmlFor="senderPhone" className={LABEL_CLASS}>Số điện thoại / Zalo *</label>
+              <label htmlFor="senderPhone" className={LABEL_CLASS}>
+                Số điện thoại / Zalo *
+              </label>
               <input
                 id="senderPhone"
                 type="tel"
-                value={senderPhone}
-                onChange={(e) => setSenderPhone(e.target.value)}
+                value={values.senderPhone}
+                onChange={(e) => setField('senderPhone', e.target.value)}
                 placeholder="VD: 09xx xxx xxx"
-                aria-invalid={isPhoneInvalid || undefined}
-                aria-describedby={isPhoneInvalid ? 'contact-form-error' : undefined}
+                aria-invalid={invalidFields.phone || undefined}
+                aria-describedby={invalidFields.phone ? 'contact-form-error' : undefined}
                 className={INPUT_CLASS}
               />
             </div>
           ) : (
             <div>
-              <label htmlFor="senderEmail" className={LABEL_CLASS}>Email liên hệ *</label>
+              <label htmlFor="senderEmail" className={LABEL_CLASS}>
+                Email liên hệ *
+              </label>
               <input
                 id="senderEmail"
                 type="email"
-                value={senderEmail}
-                onChange={(e) => setSenderEmail(e.target.value)}
+                value={values.senderEmail}
+                onChange={(e) => setField('senderEmail', e.target.value)}
                 placeholder="hr@company.com"
-                aria-invalid={isEmailInvalid || undefined}
-                aria-describedby={isEmailInvalid ? 'contact-form-error' : undefined}
+                aria-invalid={invalidFields.email || undefined}
+                aria-describedby={invalidFields.email ? 'contact-form-error' : undefined}
                 className={INPUT_CLASS}
               />
             </div>
@@ -233,24 +131,28 @@ export const QuoteRequestForm: React.FC = () => {
 
         {viewMode === 'freelance' ? (
           <QuoteFreelanceFields
-            serviceOptions={FREELANCE_SERVICE_OPTIONS}
-            selectedService={selectedService}
-            onServiceChange={setSelectedService}
-            senderEmail={senderEmail}
-            onEmailChange={setSenderEmail}
-            isEmailInvalid={isEmailInvalid}
-            budgetRange={budgetRange}
-            onBudgetChange={setBudgetRange}
-            timeline={timeline}
-            onTimelineChange={setTimeline}
+            values={values}
+            onFieldChange={setField}
+            isEmailInvalid={invalidFields.email}
             inputClass={INPUT_CLASS}
             labelClass={LABEL_CLASS}
           />
         ) : (
           <div>
-            <label htmlFor="selectedPosition" className={LABEL_CLASS}>Vị trí / Lĩnh vực hợp tác</label>
-            <select id="selectedPosition" value={selectedPosition} onChange={(e) => setSelectedPosition(e.target.value)} className={INPUT_CLASS}>
-              {CV_POSITIONS.map((pos) => <option key={pos} value={pos}>{pos}</option>)}
+            <label htmlFor="selectedPosition" className={LABEL_CLASS}>
+              Vị trí / Lĩnh vực hợp tác
+            </label>
+            <select
+              id="selectedPosition"
+              value={values.selectedPosition}
+              onChange={(e) => setField('selectedPosition', e.target.value)}
+              className={INPUT_CLASS}
+            >
+              {CV_POSITIONS.map((pos) => (
+                <option key={pos} value={pos}>
+                  {pos}
+                </option>
+              ))}
             </select>
           </div>
         )}
@@ -262,15 +164,15 @@ export const QuoteRequestForm: React.FC = () => {
           <textarea
             id="message"
             rows={4}
-            value={message}
-            onChange={(e) => setMessage(e.target.value)}
+            value={values.message}
+            onChange={(e) => setField('message', e.target.value)}
             placeholder={
               viewMode === 'freelance'
                 ? 'VD: Cần làm Landing Page bán khóa học + form đổ Google Sheets, hoặc Photobooth AI cho sự kiện 500 khách...'
                 : 'Nhập lời nhắn, lịch hẹn phỏng vấn hoặc yêu cầu hợp tác...'
             }
-            aria-invalid={isMessageInvalid || undefined}
-            aria-describedby={isMessageInvalid ? 'contact-form-error' : undefined}
+            aria-invalid={invalidFields.message || undefined}
+            aria-describedby={invalidFields.message ? 'contact-form-error' : undefined}
             className={INPUT_CLASS}
           />
         </div>
@@ -278,10 +180,10 @@ export const QuoteRequestForm: React.FC = () => {
         <div>
           <button
             type="submit"
-            disabled={isSubmitting}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-700 hover:to-cyan-700 disabled:opacity-60 text-white font-bold text-sm shadow-lg shadow-indigo-500/25 transition-all cursor-pointer"
+            disabled={state.isSubmitting}
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-700 hover:to-cyan-700 disabled:opacity-60 text-white font-bold text-sm shadow-lg shadow-indigo-500/25 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
           >
-            {isSubmitting ? (
+            {state.isSubmitting ? (
               <>
                 <Loader2 className="w-4 h-4 animate-spin" />
                 <span>Đang gửi yêu cầu...</span>
