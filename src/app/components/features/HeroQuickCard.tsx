@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React from 'react';
 import {
   Mail,
   Phone,
@@ -17,42 +17,12 @@ import { BentoCard } from '../ui/BentoCard';
 import { PERSONAL_INFO } from '../../utils/portfolio-data';
 import { FREELANCE_CONTACT } from '../../utils/freelance-data';
 import { usePortfolio } from '../../context/PortfolioContext';
+import { useClipboard } from '../../hooks/useClipboard';
 
 // Khối thẻ liên hệ nhanh bên phải Hero, tự động thích ứng theo chế độ Freelance hoặc CV
 export const HeroQuickCard: React.FC = () => {
   const { viewMode, setViewMode } = usePortfolio();
-  const [copiedField, setCopiedField] = useState<'email' | 'phone' | null>(null);
-  const [copyError, setCopyError] = useState<'email' | 'phone' | null>(null);
-  const copyTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  useEffect(() => {
-    return () => {
-      if (copyTimeoutRef.current) {
-        clearTimeout(copyTimeoutRef.current);
-      }
-    };
-  }, []);
-
-  const handleCopy = async (value: string, field: 'email' | 'phone') => {
-    if (copyTimeoutRef.current) {
-      clearTimeout(copyTimeoutRef.current);
-    }
-    try {
-      if (!navigator.clipboard?.writeText) {
-        throw new Error('Clipboard API unavailable');
-      }
-      await navigator.clipboard.writeText(value);
-      setCopyError(null);
-      setCopiedField(field);
-    } catch {
-      setCopiedField(null);
-      setCopyError(field);
-    }
-    copyTimeoutRef.current = setTimeout(() => {
-      setCopiedField(null);
-      setCopyError(null);
-    }, 2000);
-  };
+  const { copiedKey, copyErrorKey, copyText } = useClipboard<'email' | 'phone'>();
 
   return (
     <BentoCard className="lg:col-span-4 p-6 flex flex-col justify-between bg-white dark:bg-slate-900">
@@ -63,6 +33,10 @@ export const HeroQuickCard: React.FC = () => {
               <img
                 src={PERSONAL_INFO.avatarUrl}
                 alt={`Ảnh chân dung ${PERSONAL_INFO.fullName}`}
+                width={72}
+                height={72}
+                fetchPriority="high"
+                decoding="async"
                 className="w-full h-full rounded-[14px] object-cover object-[50%_20%]"
               />
             </div>
@@ -91,7 +65,7 @@ export const HeroQuickCard: React.FC = () => {
             href={FREELANCE_CONTACT.zaloUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="mb-3 w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-gradient-to-r from-sky-600 to-blue-600 hover:from-sky-700 hover:to-blue-700 text-white font-bold text-sm shadow-md shadow-sky-500/20 transition-all"
+            className="mb-3 w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-gradient-to-r from-sky-600 to-blue-600 hover:from-sky-700 hover:to-blue-700 text-white font-bold text-sm shadow-md shadow-sky-500/20 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2"
           >
             <MessageCircle className="w-4 h-4 shrink-0" />
             <span>Nhắn Zalo: {PERSONAL_INFO.phone}</span>
@@ -110,14 +84,14 @@ export const HeroQuickCard: React.FC = () => {
             </a>
             <button
               type="button"
-              onClick={() => handleCopy(PERSONAL_INFO.phone, 'phone')}
+              onClick={() => copyText(PERSONAL_INFO.phone, 'phone')}
               aria-label="Sao chép số điện thoại"
-              className="px-2 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 border border-slate-200 dark:border-slate-700 shrink-0 cursor-pointer"
+              className="px-2 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 border border-slate-200 dark:border-slate-700 shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
             >
               <span aria-live="polite">
-                {copiedField === 'phone' ? (
+                {copiedKey === 'phone' ? (
                   <Check className="w-3.5 h-3.5 text-emerald-500" />
-                ) : copyError === 'phone' ? (
+                ) : copyErrorKey === 'phone' ? (
                   <>
                     <AlertCircle className="w-3.5 h-3.5 text-red-600 dark:text-red-400" />
                     <span className="sr-only">Không sao chép được</span>
@@ -136,14 +110,14 @@ export const HeroQuickCard: React.FC = () => {
             </span>
             <button
               type="button"
-              onClick={() => handleCopy(PERSONAL_INFO.email, 'email')}
+              onClick={() => copyText(PERSONAL_INFO.email, 'email')}
               aria-label="Sao chép email"
-              className="px-2 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 text-cyan-600 dark:text-cyan-400 border border-slate-200 dark:border-slate-700 shrink-0 cursor-pointer"
+              className="px-2 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 text-cyan-600 dark:text-cyan-400 border border-slate-200 dark:border-slate-700 shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
             >
               <span aria-live="polite">
-                {copiedField === 'email' ? (
+                {copiedKey === 'email' ? (
                   <Check className="w-3.5 h-3.5 text-emerald-500" />
-                ) : copyError === 'email' ? (
+                ) : copyErrorKey === 'email' ? (
                   <>
                     <AlertCircle className="w-3.5 h-3.5 text-red-600 dark:text-red-400" />
                     <span className="sr-only">Không sao chép được</span>
@@ -195,7 +169,7 @@ export const HeroQuickCard: React.FC = () => {
         <button
           type="button"
           onClick={() => setViewMode(viewMode === 'freelance' ? 'cv' : 'freelance')}
-          className="w-full inline-flex items-center justify-between gap-2 text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 transition-colors cursor-pointer"
+          className="w-full inline-flex items-center justify-between gap-2 text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 transition-colors cursor-pointer rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
         >
           <span>
             {viewMode === 'freelance'

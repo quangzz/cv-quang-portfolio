@@ -65,18 +65,13 @@ export interface FeaturedDemoProduct {
 export interface PersonalInfo {
   fullName: string;
   avatarUrl: string;
-  englishRoleBadge: string;
   primaryTitle: string;
   secondaryTitle: string;
   birthDate: string;
   gender: string;
   phone: string;
   email: string;
-  address: string;
   shortAddress: string;
-  statusText: string;
-  aiCareerObjective: string;
-  itCareerObjective: string;
   highlights: {
     label: string;
     value: string;
@@ -97,7 +92,6 @@ export interface SkillGroup {
   items: {
     name: string;
     detail: string;
-    featured?: boolean;
   }[];
 }
 

@@ -20,7 +20,7 @@ export class ErrorBoundary extends Component<Props, State> {
   }
 
   public componentDidCatch(error: Error, errorInfo: ErrorInfo) {
-    console.error('[DEBUG][ErrorBoundary] Lỗi xảy ra khi hiển thị giao diện:', error, errorInfo);
+    console.error('Lỗi hiển thị giao diện (ErrorBoundary):', error, errorInfo);
   }
 
   private handleReload = () => {

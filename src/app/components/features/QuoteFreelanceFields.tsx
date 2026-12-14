@@ -1,33 +1,20 @@
 import React from 'react';
 import { BUDGET_OPTIONS, TIMELINE_OPTIONS } from '../../utils/freelance-data';
+import { FREELANCE_SERVICE_OPTIONS, QuoteFormValues } from '../../hooks/useQuoteForm';
 
 interface QuoteFreelanceFieldsProps {
-  serviceOptions: string[];
-  selectedService: string;
-  onServiceChange: (value: string) => void;
-  senderEmail: string;
-  onEmailChange: (value: string) => void;
+  values: QuoteFormValues;
+  onFieldChange: (field: keyof QuoteFormValues, value: string) => void;
   isEmailInvalid: boolean;
-  budgetRange: string;
-  onBudgetChange: (value: string) => void;
-  timeline: string;
-  onTimelineChange: (value: string) => void;
   inputClass: string;
   labelClass: string;
 }
 
-// Nhóm trường tùy chọn dành riêng cho form yêu cầu báo giá Freelance
+// Nhóm trường tùy chọn dành riêng cho form yêu cầu báo giá Freelance (5 props tinh gọn)
 export const QuoteFreelanceFields: React.FC<QuoteFreelanceFieldsProps> = ({
-  serviceOptions,
-  selectedService,
-  onServiceChange,
-  senderEmail,
-  onEmailChange,
+  values,
+  onFieldChange,
   isEmailInvalid,
-  budgetRange,
-  onBudgetChange,
-  timeline,
-  onTimelineChange,
   inputClass,
   labelClass,
 }) => {
@@ -40,11 +27,11 @@ export const QuoteFreelanceFields: React.FC<QuoteFreelanceFieldsProps> = ({
           </label>
           <select
             id="selectedService"
-            value={selectedService}
-            onChange={(e) => onServiceChange(e.target.value)}
+            value={values.selectedService}
+            onChange={(e) => onFieldChange('selectedService', e.target.value)}
             className={inputClass}
           >
-            {serviceOptions.map((opt) => (
+            {FREELANCE_SERVICE_OPTIONS.map((opt) => (
               <option key={opt} value={opt}>
                 {opt}
               </option>
@@ -59,8 +46,8 @@ export const QuoteFreelanceFields: React.FC<QuoteFreelanceFieldsProps> = ({
           <input
             id="senderEmailOptional"
             type="email"
-            value={senderEmail}
-            onChange={(e) => onEmailChange(e.target.value)}
+            value={values.senderEmail}
+            onChange={(e) => onFieldChange('senderEmail', e.target.value)}
             placeholder="Nhận file báo giá qua email"
             aria-invalid={isEmailInvalid || undefined}
             aria-describedby={isEmailInvalid ? 'contact-form-error' : undefined}
@@ -76,8 +63,8 @@ export const QuoteFreelanceFields: React.FC<QuoteFreelanceFieldsProps> = ({
           </label>
           <select
             id="budgetRange"
-            value={budgetRange}
-            onChange={(e) => onBudgetChange(e.target.value)}
+            value={values.budgetRange}
+            onChange={(e) => onFieldChange('budgetRange', e.target.value)}
             className={inputClass}
           >
             {BUDGET_OPTIONS.map((opt) => (
@@ -94,8 +81,8 @@ export const QuoteFreelanceFields: React.FC<QuoteFreelanceFieldsProps> = ({
           </label>
           <select
             id="timeline"
-            value={timeline}
-            onChange={(e) => onTimelineChange(e.target.value)}
+            value={values.timeline}
+            onChange={(e) => onFieldChange('timeline', e.target.value)}
             className={inputClass}
           >
             {TIMELINE_OPTIONS.map((opt) => (
