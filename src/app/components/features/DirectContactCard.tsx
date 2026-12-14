@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React from 'react';
 import {
   Mail,
   Phone,
@@ -13,51 +13,24 @@ import { BentoCard } from '../ui/BentoCard';
 import { PERSONAL_INFO } from '../../utils/portfolio-data';
 import { FREELANCE_CONTACT } from '../../utils/freelance-data';
 import { usePortfolio } from '../../context/PortfolioContext';
+import { useClipboard } from '../../hooks/useClipboard';
 
 // Cột thẻ liên hệ trực tiếp (Zalo, Gọi ngay, Email) trong khu vực Liên hệ / Báo giá
 export const DirectContactCard: React.FC = () => {
   const { viewMode } = usePortfolio();
-  const [copiedType, setCopiedType] = useState<'phone' | 'email' | null>(null);
-  const [copyError, setCopyError] = useState<'phone' | 'email' | null>(null);
-  const copyTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  useEffect(() => {
-    return () => {
-      if (copyTimeoutRef.current) {
-        clearTimeout(copyTimeoutRef.current);
-      }
-    };
-  }, []);
-
-  const handleCopyText = async (text: string, type: 'phone' | 'email') => {
-    if (copyTimeoutRef.current) {
-      clearTimeout(copyTimeoutRef.current);
-    }
-    try {
-      if (!navigator.clipboard?.writeText) {
-        throw new Error('Clipboard API unavailable');
-      }
-      await navigator.clipboard.writeText(text);
-      setCopyError(null);
-      setCopiedType(type);
-    } catch {
-      setCopiedType(null);
-      setCopyError(type);
-    }
-    copyTimeoutRef.current = setTimeout(() => {
-      setCopiedType(null);
-      setCopyError(null);
-    }, 2000);
-  };
+  const { copiedKey, copyErrorKey, copyText } = useClipboard<'phone' | 'email'>();
 
   return (
-    <BentoCard className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between bg-gradient-to-br from-indigo-600 via-indigo-700 to-cyan-700 text-white border-none">
+    <BentoCard className="lg:col-span-5 print:col-span-12 p-6 sm:p-8 flex flex-col justify-between bg-gradient-to-br from-indigo-600 via-indigo-700 to-cyan-700 text-white border-none">
       <div>
         <div className="flex items-center gap-3 mb-4">
           <img
             src={PERSONAL_INFO.avatarUrl}
             alt={`Ảnh đại diện ${PERSONAL_INFO.fullName}`}
+            width={48}
+            height={48}
             loading="lazy"
+            decoding="async"
             className="w-12 h-12 rounded-2xl object-cover object-[50%_20%] ring-2 ring-white/40 shadow-md shrink-0"
           />
           <div>
@@ -87,7 +60,7 @@ export const DirectContactCard: React.FC = () => {
           href={FREELANCE_CONTACT.zaloUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-6 w-full inline-flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-2xl bg-white text-indigo-700 hover:bg-indigo-50 font-extrabold text-sm shadow-lg shadow-black/15 transition-colors"
+          className="mt-6 w-full inline-flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-2xl bg-white text-indigo-700 hover:bg-indigo-50 font-extrabold text-sm shadow-lg shadow-black/15 transition-colors print:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-indigo-700"
         >
           <MessageCircle className="w-5 h-5 text-sky-600 shrink-0" />
           <span>Mở Zalo Nhắn Trực Tiếp</span>
@@ -113,15 +86,15 @@ export const DirectContactCard: React.FC = () => {
             </div>
             <button
               type="button"
-              onClick={() => handleCopyText(PERSONAL_INFO.phone, 'phone')}
+              onClick={() => copyText(PERSONAL_INFO.phone, 'phone')}
               className="px-3 py-1.5 rounded-xl bg-white text-indigo-700 text-xs font-bold hover:bg-indigo-50 transition-colors shrink-0 cursor-pointer"
             >
               <span aria-live="polite" className="inline-flex items-center gap-1">
-                {copiedType === 'phone' ? (
+                {copiedKey === 'phone' ? (
                   <>
                     <Check className="w-3.5 h-3.5 text-emerald-600" /> Đã chép
                   </>
-                ) : copyError === 'phone' ? (
+                ) : copyErrorKey === 'phone' ? (
                   <span className="text-red-600">Không sao chép được</span>
                 ) : (
                   <>
@@ -150,15 +123,15 @@ export const DirectContactCard: React.FC = () => {
             </div>
             <button
               type="button"
-              onClick={() => handleCopyText(PERSONAL_INFO.email, 'email')}
+              onClick={() => copyText(PERSONAL_INFO.email, 'email')}
               className="px-3 py-1.5 rounded-xl bg-white text-indigo-700 text-xs font-bold hover:bg-indigo-50 transition-colors shrink-0 cursor-pointer"
             >
               <span aria-live="polite" className="inline-flex items-center gap-1">
-                {copiedType === 'email' ? (
+                {copiedKey === 'email' ? (
                   <>
                     <Check className="w-3.5 h-3.5 text-emerald-600" /> Đã chép
                   </>
-                ) : copyError === 'email' ? (
+                ) : copyErrorKey === 'email' ? (
                   <span className="text-red-600">Không sao chép được</span>
                 ) : (
                   <>

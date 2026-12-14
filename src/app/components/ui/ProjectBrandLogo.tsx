@@ -50,7 +50,7 @@ const BRAND_META_MAP: Record<BrandLogoKey, BrandMeta> = {
     imgClassName: 'h-7 sm:h-8 w-auto rounded-md object-contain',
   },
   'ai-for-good': {
-    logoSrc: '/logos/ai-for-good.png',
+    logoSrc: '/logos/ai-for-good.webp',
     name: 'AI for Good 2026',
     subLabel: 'ITU Global Summit',
     imgClassName: 'h-7 sm:h-8 w-auto object-contain',
@@ -62,7 +62,7 @@ const BRAND_META_MAP: Record<BrandLogoKey, BrandMeta> = {
     imgClassName: 'h-5 sm:h-6 w-auto object-contain',
   },
   'vietnam-80-years': {
-    logoSrc: '/logos/vietnam-emblem.svg',
+    logoSrc: '/logos/vietnam-emblem.webp',
     name: 'Triển Lãm Quốc Gia 80 Năm',
     subLabel: 'Đại Sứ Ảo AI Lịch Sử',
     imgClassName: 'h-7 sm:h-8 w-7 sm:w-8 object-contain',
@@ -167,6 +167,8 @@ export const BrandLogoBadge: React.FC<BrandLogoProps> = ({
             src={meta.secondaryLogoSrc}
             alt={showLabel ? '' : (meta.secondaryLogoAlt ?? '')}
             loading="lazy"
+            decoding="async"
+            height={24}
             className={meta.secondaryImgClassName ?? 'h-4 sm:h-4.5 w-auto object-contain'}
           />
         )}
@@ -174,6 +176,8 @@ export const BrandLogoBadge: React.FC<BrandLogoProps> = ({
           src={meta.logoSrc}
           alt={showLabel ? '' : meta.name}
           loading="lazy"
+          decoding="async"
+          height={32}
           className={meta.imgClassName}
         />
       </div>

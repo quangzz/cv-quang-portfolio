@@ -10,20 +10,13 @@ import {
 export const PERSONAL_INFO: PersonalInfo = {
   fullName: 'Phạm Phúc Quang',
   avatarUrl: '/avatar-quang.jpg',
-  englishRoleBadge: 'AI-Driven Engineer • Creative Technologist • IT Specialist',
   primaryTitle: 'AI-Driven Software Engineer / Creative Technologist',
   secondaryTitle: 'IT Helpdesk & System Support Specialist',
   birthDate: '21/03/2001',
   gender: 'Nam',
   phone: '0963 253 930',
   email: 'quangsicmedia@gmail.com',
-  address: 'P22 N11C, Phường Kim Liên, Đống Đa, Hà Nội',
   shortAddress: 'Kim Liên, Đống Đa, Hà Nội',
-  statusText: 'Open to Work • Sẵn sàng nhận cơ hội mới tại Hà Nội',
-  aiCareerObjective:
-    'Là một AI-Driven Engineer & Creative Technologist đi đầu trong việc phát triển các giải pháp phần mềm thông minh và hệ thống tương tác thực tế ảo. Với triết lý làm việc hiện đại dựa trên AI-driven development (Vibe Coding), tôi ứng dụng các AI Agents tiên tiến (Antigravity, Cursor) để rút ngắn chu kỳ phát triển sản phẩm gấp 5 lần mà vẫn đảm bảo độ bền vững của cấu trúc mã nguồn. Có kinh nghiệm thực chiến đa dạng trong việc xây dựng hệ thống chatbot AI chuyên sâu (RAG), các miniapp tương tác kết xuất video tự động bằng AI, dashboard phân tích dữ liệu thời gian thực và giải pháp tương tác đa màn hình tại sự kiện của các tập đoàn đa quốc gia.',
-  itCareerObjective:
-    'Kỹ sư Công nghệ Thông tin có kinh nghiệm thực chiến trong việc quản trị hạ tầng mạng LAN/Wi-Fi, lắp đặt & bảo trì hệ thống máy tính, máy trạm GPU, thiết bị nhúng (NVIDIA Jetson), máy in văn phòng, hệ thống máy chấm công và thiết bị màn LED sự kiện. Nắm vững quy trình troubleshooting, hỗ trợ người dùng cuối (End-user Support) trực tiếp và từ xa với SLA dưới 3 phút, cam kết đảm bảo hoạt động liên tục 100% cho trang thiết bị CNTT doanh nghiệp.',
   highlights: [
     {
       label: 'Tốc độ phát triển',
@@ -74,12 +67,10 @@ export const SKILL_GROUPS: SkillGroup[] = [
       {
         name: 'AI Agents Orchestration',
         detail: 'Điều phối chuyên sâu Antigravity, Cursor, Claude, ChatGPT trong toàn bộ vòng đời phát triển.',
-        featured: true,
       },
       {
         name: 'Prompt Engineering & Architecture',
         detail: 'Thiết kế prompt hệ thống, phân rã bài toán và xây dựng kiến trúc Full-Stack chuẩn hóa.',
-        featured: true,
       },
       {
         name: 'Vibe Coding Workflow',
@@ -98,12 +89,10 @@ export const SKILL_GROUPS: SkillGroup[] = [
       {
         name: 'LLM APIs & Hệ thống RAG',
         detail: 'Tinh chỉnh OpenAI GPT-4, Gemini API; xây dựng cơ sở tri thức RAG chính xác tuyệt đối.',
-        featured: true,
       },
       {
         name: 'Generative AI & Face Swap',
         detail: 'InsightFace, Stable Diffusion, ControlNet, tự động ghép mặt vào ảnh/video sự kiện.',
-        featured: true,
       },
       {
         name: 'Voice AI & Digital Human',
@@ -126,12 +115,10 @@ export const SKILL_GROUPS: SkillGroup[] = [
       {
         name: 'Frontend & Interactive UI',
         detail: 'React, TypeScript, HTML5 Canvas, GSAP Animation, Tailwind CSS, Zalo Mini App SDK.',
-        featured: true,
       },
       {
         name: 'Backend & Task Queue',
         detail: 'Node.js, Express, Redis Task Queue phân phối tải render video, CDN optimization.',
-        featured: true,
       },
       {
         name: 'Real-Time Multi-Screen Sync',
@@ -154,7 +141,6 @@ export const SKILL_GROUPS: SkillGroup[] = [
       {
         name: 'Custom Tracking Library',
         detail: 'Tự xây dựng thư viện đo lường click, thời gian dừng, conversion funnel chịu tải lớn.',
-        featured: true,
       },
       {
         name: 'Real-Time Analytics Dashboard',
@@ -177,12 +163,10 @@ export const SKILL_GROUPS: SkillGroup[] = [
       {
         name: 'Phần cứng & Thiết bị Nhúng AI',
         detail: 'Lắp ráp, bảo dưỡng PC, Laptop, Workstation GPU (GTX 1050Ti+), NVIDIA Jetson Nano, màn LED.',
-        featured: true,
       },
       {
         name: 'Quản trị Mạng & Hạ tầng Sự kiện',
         detail: 'Cấu hình Router, Switch, Wi-Fi AP, đi dây LAN; xử lý DHCP, DNS, IP tĩnh, VPN, NAT.',
-        featured: true,
       },
       {
         name: 'Thiết bị Văn phòng & Máy chấm công',
@@ -201,7 +185,6 @@ export const SKILL_GROUPS: SkillGroup[] = [
       {
         name: 'Hệ điều hành đa nền tảng',
         detail: 'Cài đặt và quản trị Windows 10/11, Windows Server cơ bản, Ubuntu Linux, macOS.',
-        featured: true,
       },
       {
         name: 'Helpdesk & Quản trị phần mềm',

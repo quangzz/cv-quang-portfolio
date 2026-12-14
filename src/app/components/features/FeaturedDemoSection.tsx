@@ -59,7 +59,10 @@ export const FeaturedDemoSection: React.FC = () => {
                 <img
                   src={FEATURED_DEMO_PRODUCT.previewImage}
                   alt={`Giao diện thực tế của ${FEATURED_DEMO_PRODUCT.name}`}
+                  width={1024}
+                  height={640}
                   loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/15 to-transparent flex items-end justify-between p-4">
