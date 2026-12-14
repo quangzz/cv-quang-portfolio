@@ -1,9 +1,9 @@
 import React from 'react';
 import type { TextMessagePartProps } from '@assistant-ui/react';
 
-// Phân tách dòng chữ an toàn (không dùng dangerouslySetInnerHTML - chuẩn CWE-79) để hiển thị in đậm, code và liên kết
+// Phân tách dòng chữ an toàn (không dùng dangerouslySetInnerHTML - chuẩn CWE-79) để hiển thị in đậm, in nghiêng, code và liên kết
 function renderInlineTokens(line: string, lineIndex: number): React.ReactNode[] {
-  const tokenRegex = /(\*\*[^*]+\*\*|`[^`]+`|https:\/\/[^\s)]+)/g;
+  const tokenRegex = /(\*\*[^*]+\*\*|\*[^*\n]+\*|`[^`]+`|https:\/\/[^\s)]+)/g;
   const parts = line.split(tokenRegex);
 
   return parts.map((part, idx) => {
@@ -13,6 +13,13 @@ function renderInlineTokens(line: string, lineIndex: number): React.ReactNode[] 
         <strong key={key} className="font-bold text-slate-900 dark:text-white">
           {part.slice(2, -2)}
         </strong>
+      );
+    }
+    if (part.startsWith('*') && part.endsWith('*') && part.length > 2) {
+      return (
+        <em key={key} className="italic">
+          {part.slice(1, -1)}
+        </em>
       );
     }
     if (part.startsWith('`') && part.endsWith('`')) {
