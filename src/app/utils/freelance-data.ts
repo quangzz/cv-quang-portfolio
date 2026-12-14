@@ -13,7 +13,7 @@ export const FEATURED_DEMO_PRODUCT: FeaturedDemoProduct = {
   subtitle: 'Multi-Agent Command Center & Growth Engine',
   badgeText: 'Live Demo Công Khai • Không Cần Đăng Nhập',
   demoUrl: 'https://omniops-ai-studio.vercel.app/',
-  previewImage: '/previews/omniops-studio.png',
+  previewImage: '/previews/omniops-studio.webp',
   summary:
     'Trải nghiệm trực tiếp hệ thống điều phối Multi-Agent chạy trên n8n do mình tự thiết kế và phát triển: tự động đối soát đơn hàng TMĐT 3 chiều bằng Code (0% sai số), phân tích đánh giá ứng dụng để sinh kịch bản quảng cáo TikTok đạt chuẩn Brand Safety và kiểm soát tài liệu mật bằng phân quyền RBAC (HMAC-SHA256).',
   highlights: [
