@@ -5,7 +5,7 @@ export type AssistantEngineMode = 'detecting' | 'live_llm' | 'local_knowledge';
 
 interface HybridAdapterOptions {
   onModeChange?: (mode: AssistantEngineMode, providerLabel?: string) => void;
-  onSuggestedService?: (serviceId?: string) => void;
+  onSuggestedContext?: (ctx: { serviceId?: string; referenceProject?: string }) => void;
 }
 
 interface ChatApiSuccess {
@@ -72,7 +72,10 @@ export function createHybridChatAdapter(options: HybridAdapterOptions = {}): Cha
         [...plainHistory].reverse().find((m) => m.role === 'user')?.content ?? '';
 
       const localAnswer = buildLocalKnowledgeAnswer(lastUserMsg);
-      options.onSuggestedService?.(localAnswer.matchedServiceId);
+      options.onSuggestedContext?.({
+        serviceId: localAnswer.matchedServiceId,
+        referenceProject: localAnswer.referenceProject,
+      });
 
       // Thử kết nối Vercel Serverless Function /api/chat nếu chưa xác định trạng thái không cấu hình
       if (isServerLlmAvailable !== false) {

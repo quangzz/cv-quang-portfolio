@@ -81,6 +81,7 @@ export const AiAssistantPanel: React.FC<AiAssistantPanelProps> = ({ onClose }) =
   const [engineMode, setEngineMode] = useState<AssistantEngineMode>('detecting');
   const [providerLabel, setProviderLabel] = useState('Chế độ Hybrid (0đ / LLM)');
   const [suggestedServiceId, setSuggestedServiceId] = useState<string | undefined>(undefined);
+  const [suggestedProject, setSuggestedProject] = useState<string | undefined>(undefined);
 
   // Đóng hộp thoại bằng phím Escape theo chuẩn Accessibility
   useEffect(() => {
@@ -100,8 +101,9 @@ export const AiAssistantPanel: React.FC<AiAssistantPanelProps> = ({ onClose }) =
           setEngineMode(mode);
           if (label) setProviderLabel(label);
         },
-        onSuggestedService: (serviceId) => {
+        onSuggestedContext: ({ serviceId, referenceProject }) => {
           if (serviceId) setSuggestedServiceId(serviceId);
+          if (referenceProject) setSuggestedProject(referenceProject);
         },
       }),
     []
@@ -117,10 +119,12 @@ export const AiAssistantPanel: React.FC<AiAssistantPanelProps> = ({ onClose }) =
         ? {
             serviceId: matchedPkg.id,
             serviceName: matchedPkg.title,
+            referenceProject: suggestedProject,
             budgetRange: matchedPkg.suggestedBudget,
           }
         : {
             serviceName: 'Tư vấn giải pháp tùy chỉnh / Hợp tác theo tháng',
+            referenceProject: suggestedProject,
             budgetRange: 'Chưa xác định / Cần tư vấn',
           }
     );
